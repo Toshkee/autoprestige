@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #09090a;
+  --color-ink-2: #0f0f11;
+  --color-panel: #141417;
+  --color-panel-2: #1b1b1f;
+  --color-line: #ffffff17;
+  --color-line-2: #ffffff2b;
+  --color-cream: #f2f0eb;
+  --color-mute: #9b988f;
+  --color-dim: #6b6862;
+  --color-sold: #d0675b;
+  --color-ok: #7fd19b;
+  --color-wa: #25d366;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-up: up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.3s ease-out both;
+  @keyframes up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * Mobile first. One spacing scale for the page edges (16px phone, 32px tablet,
+ * 48px desktop) and one header height, used everywhere so all edges line up.
+ */
+:root {
+  color-scheme: dark;
+  --gutter: 1rem;
+  --header: 60px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+    --header: 68px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 3rem;
+  }
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+/* Full-bleed strip inside a padded container (chips, swipe rows) */
+@utility bleed {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+@utility pt-header {
+  padding-top: var(--header);
+}
+@utility top-header {
+  top: var(--header);
+}
+
+/* Wide, uppercase headline style */
+@utility display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+@utility wide {
+  font-variation-settings: "wdth" 115;
+}
+/* Chrome-like text, matching the winged logo */
+@utility silver {
+  background: linear-gradient(180deg, #fff 0%, #d6d6d6 42%, #8f8f8f 58%, #ececec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Pressed feel on phones */
+@utility press {
+  transition: transform 0.18s var(--ease-out-soft);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-cream);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 22px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    transform 0.18s var(--ease-out-soft);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.btn-primary {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+.btn-wa {
+  background: var(--color-wa);
+  color: #04170b;
+}
+.btn-ghost {
+  border-color: var(--color-line-2);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: #fff;
+  }
+  .btn-wa:hover {
+    background: #36e077;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-cream);
+  }
+}
+
+/* ---------- Showcase story bars ---------- */
+.story-bar > i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.story-bar[data-state="done"] > i {
+  transform: scaleX(1);
+}
+.story-bar[data-state="on"] > i {
+  animation: story-fill var(--dur, 5s) linear forwards;
+}
+[data-paused] .story-bar[data-state="on"] > i {
+  animation-play-state: paused;
+}
+@keyframes story-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Phone action bar on the car page slides up */
+@keyframes bar-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Card photo grows into the car page (React <ViewTransition>) ---------- */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

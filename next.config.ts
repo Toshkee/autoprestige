@@ -1,0 +1,26 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  images: {
+    // Ready-made sizes stored with each photo (lib/image-loader.ts): no paid resizing on any host
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    qualities: [75],
+    // Phone-first widths so a phone never downloads a desktop-size photo
+    deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1920],
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+
+// Lets `next dev` use Cloudflare bindings (database, storage) once we add them
+initOpenNextCloudflareForDev();
