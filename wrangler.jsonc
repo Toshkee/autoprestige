@@ -1,6 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "autoprestige",
+  "account_id": "7de6a59b04f8b91abcd6c73aa62a6798",
+  // Test link only for now: https://autoprestige.<subdomain>.workers.dev (no custom domain)
+  "workers_dev": true,
+  "preview_urls": false,
   // OpenNext builds the Worker and the static files into .open-next
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
