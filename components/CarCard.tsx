@@ -7,57 +7,68 @@ import { PhotosIcon } from "./icons";
 
 const SIZES = "(min-width: 1100px) 25vw, (min-width: 600px) 33vw, 50vw";
 
-/** Marketplace card: tall photo, name, year · km, price. The photo grows into the car page. */
+/**
+ * Marketplace card: everything sits on the photo (name, numbers, price, or the sold stamp).
+ * The photo grows into the car page.
+ */
 export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean }) {
   return (
-    <Link href={`/vozila/${car.slug}`} className="group flex min-w-0 flex-col">
+    <Link
+      href={`/vozila/${car.slug}`}
+      aria-label={`${car.make} ${car.model}, ${car.year}, ${car.sold ? "prodato" : fmtPrice(car.price)}`}
+      className="reveal group relative block aspect-[3/4] min-w-0 overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-line transition-[transform,box-shadow] duration-300 hover:ring-cream/50 active:scale-[0.98]"
+    >
       {/* Kept light on purpose: no zoom or second photo on hover, so scrolling past
           cards (with the mouse over them) never loads, decodes or redraws big photos. */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-panel transition-transform duration-200 group-active:scale-[0.98]">
-        {car.cover && (
+      {/* The cars stand in the lower half of the photos: the photo sits a bit higher than the card,
+          so the text below lands on the floor instead of on the car */}
+      {car.cover && (
+        <span className="absolute inset-x-0 -top-[13%] bottom-[13%]">
           <ViewTransition name={`car-${car.slug}`} share="morph" default="none">
             <Image
               src={car.cover.src}
-              alt={`${car.make} ${car.model} ${car.year}`}
+              alt=""
               fill
               sizes={SIZES}
               loading={eager ? "eager" : undefined}
               style={blurBg(car.cover.blur)}
-              className={`object-cover ${car.sold ? "brightness-[0.7] grayscale" : ""}`}
+              className={`object-cover ${car.sold ? "brightness-[0.8] grayscale" : ""}`}
             />
           </ViewTransition>
-        )}
-        <span className="pointer-events-none absolute inset-0 border border-transparent transition-colors duration-300 group-hover:border-cream/70" />
+        </span>
+      )}
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.25)_0%,transparent_16%,transparent_58%,rgba(15,15,17,.92)_80%,#0f0f11_100%)]" />
 
-        {car.sold ? (
-          <span className="absolute top-2 left-2 bg-sold px-[7px] py-1 text-[9px] font-semibold tracking-[0.18em] text-white uppercase md:top-3 md:left-3 md:text-[10px]">
-            Prodato
-          </span>
-        ) : (
-          car.badge && (
-            <span className="absolute top-2 left-2 bg-ink/85 px-[7px] py-1 text-[9px] font-semibold tracking-[0.18em] uppercase md:top-3 md:left-3 md:text-[10px]">
-              {car.badge}
+      {car.badge && !car.sold && (
+        <span className="absolute top-2 left-2 rounded-full bg-ink/70 px-2.5 py-1 text-[9px] font-semibold tracking-[0.16em] uppercase md:top-3 md:left-3 md:text-[10px]">
+          {car.badge}
+        </span>
+      )}
+      <span className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-ink/60 px-2 py-0.5 text-[10px] text-white/85 tabular-nums md:top-3 md:right-3">
+        <PhotosIcon width={11} height={11} />
+        {car.photos}
+      </span>
+
+      {car.sold && <span className="stamp text-[10px] md:text-xs">Prodato</span>}
+
+      <span className="absolute inset-x-0 bottom-0 flex flex-col p-3 md:p-4">
+        <span className="text-[10px] tracking-[0.16em] text-white/65 uppercase md:text-[11px]">
+          {car.make} · {car.year}
+        </span>
+        <span className="mt-0.5 line-clamp-2 text-[15px] leading-tight font-semibold md:text-[18px]">{car.model}</span>
+        <span className="mt-2 flex items-end justify-between gap-2">
+          {car.sold ? (
+            <span className="text-[11px] text-white/70 tabular-nums md:text-xs">
+              {fmtKm(car.km)} · {car.hp} KS
             </span>
-          )
-        )}
-        <span className="absolute right-2 bottom-2 flex items-center gap-1 bg-ink/70 px-1.5 py-0.5 text-[10px] text-white/85 tabular-nums">
-          <PhotosIcon width={11} height={11} />
-          {car.photos}
+          ) : (
+            <>
+              <span className="wide text-[15px] font-semibold tabular-nums md:text-lg">{fmtPrice(car.price)}</span>
+              <span className="hidden text-xs text-white/70 tabular-nums sm:inline">{fmtKm(car.km)}</span>
+            </>
+          )}
         </span>
-      </div>
-
-      <div className="flex flex-col gap-0.5 px-0.5 pt-2.5">
-        <span className="text-[10px] tracking-[0.18em] text-mute uppercase">{car.make}</span>
-        <h3 className="line-clamp-2 text-[15px] leading-tight font-semibold md:text-[17px]">{car.model}</h3>
-        <span className="text-xs text-mute tabular-nums">
-          {car.year} · {fmtKm(car.km)}
-        </span>
-        {car.sold ? (
-          <span className="mt-1.5 text-[13px] tracking-[0.12em] text-dim uppercase">Prodato</span>
-        ) : (
-          <span className="wide mt-1.5 text-base font-semibold tabular-nums md:text-lg">{fmtPrice(car.price)}</span>
-        )}
-      </div>
+      </span>
     </Link>
   );
 }

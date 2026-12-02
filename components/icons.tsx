@@ -140,3 +140,13 @@ export const PhotosIcon = (p: P) => (
     <path d="m3.5 15 5-4 4 3 3-2 5 4" />
   </Svg>
 );
+export const CheckIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Svg>
+);
+export const ChevronIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
+  </Svg>
+);

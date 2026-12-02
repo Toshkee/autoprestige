@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -8,6 +8,14 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin", "latin-ext"],
   axes: ["wdth"],
+  display: "swap",
+});
+
+// Only for the "Auto Prestige" lettering in the logo (closest match to the client's logo)
+const logoFont = Montserrat({
+  variable: "--font-logo",
+  subsets: ["latin", "latin-ext"],
+  weight: ["500"],
   display: "swap",
 });
 
@@ -30,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-ME" className={`${archivo.variable} antialiased`}>
+    <html lang="sr-ME" className={`${archivo.variable} ${logoFont.variable} antialiased`}>
       <body className="flex min-h-svh flex-col font-sans text-[15px] leading-normal">{children}</body>
     </html>
   );

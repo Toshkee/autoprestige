@@ -10,7 +10,7 @@
   --color-cream: #f2f0eb;
   --color-mute: #9b988f;
   --color-dim: #6b6862;
-  --color-sold: #d0675b;
+  --color-sold: #e5322d;
   --color-ok: #7fd19b;
   --color-wa: #25d366;
 
@@ -46,12 +46,12 @@
 :root {
   color-scheme: dark;
   --gutter: 1rem;
-  --header: 60px;
+  --header: 64px;
 }
 @media (min-width: 768px) {
   :root {
     --gutter: 2rem;
-    --header: 68px;
+    --header: 72px;
   }
 }
 @media (min-width: 1280px) {
@@ -92,6 +92,27 @@
   background-clip: text;
   color: transparent;
 }
+/* The logo's lettering, as real text so it stays sharp: silver name + small spaced-out line under it */
+@utility logo-name {
+  font-family: var(--font-logo), var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 45%, #a9a9a9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility logo-tag {
+  font-family: var(--font-logo), var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  color: #a3a3a3;
+}
 @utility eyebrow {
   font-size: 11px;
   font-weight: 500;
@@ -113,9 +134,12 @@
   }
 }
 
+/* Clip sideways overflow on both: iOS Safari widens the page (and shrinks everything)
+   if anything pokes out, and it only listens to the root element for that. */
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -134,53 +158,121 @@ body {
   outline-offset: 3px;
 }
 
-/* ---------- Buttons ---------- */
-.btn {
-  display: inline-flex;
-  height: 50px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding-inline: 22px;
-  border: 1px solid transparent;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    background-color 0.25s,
-    border-color 0.25s,
-    transform 0.18s var(--ease-out-soft);
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-.btn-primary {
-  background: var(--color-cream);
-  color: var(--color-ink);
-}
-.btn-wa {
-  background: var(--color-wa);
-  color: #04170b;
-}
-.btn-ghost {
-  border-color: var(--color-line-2);
-}
-@media (hover: hover) {
-  .btn-primary:hover {
-    background: #fff;
+/* ---------- Buttons (in the components layer so utilities like `hidden` still win) ---------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding-inline: 22px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      transform 0.18s var(--ease-out-soft);
   }
-  .btn-wa:hover {
-    background: #36e077;
+  .btn:active {
+    transform: scale(0.97);
   }
-  .btn-ghost:hover {
-    border-color: var(--color-cream);
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .btn-primary {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+  .btn-wa {
+    background: var(--color-wa);
+    color: #04170b;
+  }
+  .btn-ghost {
+    border-color: var(--color-line-2);
+  }
+  .btn-soft {
+    background: var(--color-panel-2);
+  }
+
+  /* "PRODATO" stamp across a sold car's photo: red pill with an inner line like a rubber stamp */
+  .stamp {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    z-index: 1;
+    translate: -50% -50%;
+    rotate: -9deg;
+    padding: 0.62em 1.25em 0.58em 1.5em;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-sold) 94%, transparent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: 0.3em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    outline: 1px solid rgb(255 255 255 / 0.55);
+    outline-offset: -4px;
+    box-shadow:
+      0 12px 28px -10px rgb(229 50 45 / 0.7),
+      0 2px 6px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: #fff;
+    }
+    .btn-wa:hover {
+      background: #36e077;
+    }
+    .btn-ghost:hover {
+      border-color: var(--color-cream);
+    }
+    .btn-soft:hover {
+      background: #26262b;
+    }
+  }
+}
+
+/* ---------- Cards rise in as they scroll into view (where the browser can do it
+   on its own, off the main thread; elsewhere they just show) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp {
+      animation: stamp-in linear both;
+      animation-timeline: view();
+      animation-range: entry 35% entry 100%;
+    }
+  }
+}
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    scale: 1.6;
+    rotate: -18deg;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }
 
@@ -207,10 +299,15 @@ body {
   }
 }
 
-/* Phone action bar on the car page slides up */
+/* Phone action bar on the car page slides up; the footer leaves room for it */
 @keyframes bar-in {
   from {
-    transform: translateY(100%);
+    transform: translateY(140%);
+  }
+}
+@media (max-width: 1023px) {
+  body:has([data-action-bar]) footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 }
 
