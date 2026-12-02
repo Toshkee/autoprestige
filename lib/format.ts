@@ -4,7 +4,6 @@ const n = new Intl.NumberFormat("de-DE");
 
 export const fmtPrice = (price: number | null) => (price === null ? "Cijena na upit" : `${n.format(price)} €`);
 export const fmtKm = (km: number | null) => (km === null ? "—" : `${n.format(km)} km`);
-export const pad2 = (i: number) => String(i).padStart(2, "0");
 
 /** Montenegrin plural for "vozilo": 1 vozilo, 21 vozilo, otherwise vozila */
 export const vozila = (count: number) => (count % 10 === 1 && count % 100 !== 11 ? "vozilo" : "vozila");

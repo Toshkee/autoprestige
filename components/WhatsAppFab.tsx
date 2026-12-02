@@ -30,7 +30,7 @@ export function WhatsAppFab() {
       rel="noopener"
       aria-label="Pišite nam na WhatsApp"
       tabIndex={shown ? 0 : -1}
-      className={`fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-wa text-[#04170b] shadow-[0_10px_30px_-8px_rgba(37,211,102,.55)] transition-[transform,opacity] duration-300 ease-out-soft active:scale-95 lg:right-8 lg:bottom-8 ${
+      className={`fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center bg-wa text-[#04170b] shadow-[0_14px_30px_-10px_rgba(37,211,102,.5)] transition-[transform,opacity] duration-300 ease-out-soft active:scale-95 lg:right-8 lg:bottom-8 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >

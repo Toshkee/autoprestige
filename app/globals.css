@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
+/*
+ * Auto Prestige look: "dark chrome". Graphite night, silver chrome like the winged emblem,
+ * sharp corners with one cut corner, hairline rules. No accent colour: chrome and the photos do the work.
+ */
 @theme {
-  --color-ink: #09090a;
-  --color-ink-2: #0f0f11;
-  --color-panel: #141417;
-  --color-panel-2: #1b1b1f;
-  --color-line: #ffffff17;
-  --color-line-2: #ffffff2b;
-  --color-cream: #f2f0eb;
-  --color-mute: #9b988f;
-  --color-dim: #6b6862;
+  --color-night: #0b0b0c;
+  --color-coal: #131315;
+  --color-steel: #1c1c1f;
+  --color-fg: #ecebe7;
+  --color-line: #ffffff1a;
+  --color-line-2: #ffffff36;
+  --color-mute: #8f8d87;
+  --color-dim: #5d5b57;
   --color-sold: #e5322d;
-  --color-ok: #7fd19b;
+  --color-ok: #5fd08a;
   --color-wa: #25d366;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -51,7 +54,7 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 2rem;
-    --header: 72px;
+    --header: 76px;
   }
 }
 @media (min-width: 1280px) {
@@ -63,16 +66,10 @@
 @utility px-gutter {
   padding-inline: var(--gutter);
 }
-/* Full-bleed strip inside a padded container (chips, swipe rows) */
+/* Full-bleed strip inside a padded container (tabs, swipe rows) */
 @utility bleed {
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
-}
-@utility pt-header {
-  padding-top: var(--header);
-}
-@utility top-header {
-  top: var(--header);
 }
 
 /* Wide, uppercase headline style */
@@ -85,14 +82,7 @@
 @utility wide {
   font-variation-settings: "wdth" 115;
 }
-/* Chrome-like text, matching the winged logo */
-@utility silver {
-  background: linear-gradient(180deg, #fff 0%, #d6d6d6 42%, #8f8f8f 58%, #ececec 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* The logo's lettering, as real text so it stays sharp: silver name + small spaced-out line under it */
+/* The logo's lettering, as real text so it stays sharp (silver, like the emblem) */
 @utility logo-name {
   font-family: var(--font-logo), var(--font-sans);
   font-weight: 500;
@@ -100,7 +90,7 @@
   letter-spacing: 0.055em;
   line-height: 1;
   white-space: nowrap;
-  background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 45%, #a9a9a9 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #e2e2e2 45%, #a4a4a4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -111,7 +101,7 @@
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-  color: #a3a3a3;
+  color: var(--color-mute);
 }
 @utility eyebrow {
   font-size: 11px;
@@ -119,6 +109,28 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--color-mute);
+}
+/* Chrome text: the silver of the winged emblem */
+@utility chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 44%, #8a8a8a 56%, #eeeeee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Chrome price tag with its top-left corner cut off, like a label */
+@utility tag {
+  background: linear-gradient(180deg, #f6f6f4 0%, #cfcfcb 100%);
+  color: var(--color-night);
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+}
+/* The signature cut corner (top right) on cards and panels */
+@utility cut {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+/* Outlined numbers / words */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(255 255 255 / 0.22);
 }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -143,38 +155,40 @@ html {
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-night);
+  color: var(--color-fg);
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-fg);
+  color: var(--color-night);
 }
 
 :focus-visible {
-  outline: 1px solid var(--color-cream);
+  outline: 2px solid var(--color-fg);
   outline-offset: 3px;
 }
 
-/* ---------- Buttons (in the components layer so utilities like `hidden` still win) ---------- */
+/* ---------- Buttons and the sold stamp (components layer, so utilities like `hidden` still win) ---------- */
 @layer components {
   .btn {
     display: inline-flex;
-    height: 50px;
+    height: 52px;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding-inline: 22px;
+    gap: 10px;
+    padding-inline: 24px;
     border: 1px solid transparent;
-    border-radius: 999px;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     white-space: nowrap;
     transition:
       background-color 0.25s,
       border-color 0.25s,
+      color 0.25s,
       transform 0.18s var(--ease-out-soft);
   }
   .btn:active {
@@ -185,9 +199,10 @@ body {
     height: 18px;
     flex: none;
   }
+  /* Chrome button */
   .btn-primary {
-    background: var(--color-cream);
-    color: var(--color-ink);
+    background: linear-gradient(180deg, #f6f6f4 0%, #c9c9c5 100%);
+    color: var(--color-night);
   }
   .btn-wa {
     background: var(--color-wa);
@@ -195,36 +210,6 @@ body {
   }
   .btn-ghost {
     border-color: var(--color-line-2);
-  }
-  .btn-soft {
-    background: var(--color-panel-2);
-  }
-
-  /* "PRODATO" stamp across a sold car's photo: red pill with an inner line like a rubber stamp */
-  .stamp {
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    z-index: 1;
-    translate: -50% -50%;
-    rotate: -9deg;
-    padding: 0.62em 1.25em 0.58em 1.5em;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--color-sold) 94%, transparent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    font-variation-settings: "wdth" 125;
-    letter-spacing: 0.3em;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-    outline: 1px solid rgb(255 255 255 / 0.55);
-    outline-offset: -4px;
-    box-shadow:
-      0 12px 28px -10px rgb(229 50 45 / 0.7),
-      0 2px 6px rgb(0 0 0 / 0.35);
-    pointer-events: none;
   }
   @media (hover: hover) {
     .btn-primary:hover {
@@ -234,11 +219,35 @@ body {
       background: #36e077;
     }
     .btn-ghost:hover {
-      border-color: var(--color-cream);
+      border-color: currentColor;
     }
-    .btn-soft:hover {
-      background: #26262b;
-    }
+  }
+
+  /*
+   * "PRODATO" stamp on a sold car's photo: clean red double outline and letters, no fill or shadow,
+   * a little see-through so the photo shows through it (printed on, not stuck on).
+   */
+  .stamp {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    z-index: 1;
+    translate: -50% -50%;
+    rotate: -10deg;
+    padding: 0.62em 1em 0.58em 1.3em;
+    border: 2px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+    color: #ff4136;
+    font-size: 12px;
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: 0.3em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.88;
+    pointer-events: none;
   }
 }
 
@@ -251,10 +260,6 @@ body {
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
     .stamp {
       animation: stamp-in linear both;
       animation-timeline: view();
@@ -265,8 +270,7 @@ body {
 @keyframes stamp-in {
   from {
     opacity: 0;
-    scale: 1.6;
-    rotate: -18deg;
+    scale: 1.35;
   }
 }
 @keyframes reveal {
@@ -276,11 +280,18 @@ body {
   }
 }
 
-/* ---------- Showcase story bars ---------- */
+/* ---------- Moving text band under the showroom ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Showroom progress bars (colour comes from the text colour) ---------- */
 .story-bar > i {
   display: block;
   height: 100%;
-  background: #fff;
+  background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -302,12 +313,12 @@ body {
 /* Phone action bar on the car page slides up; the footer leaves room for it */
 @keyframes bar-in {
   from {
-    transform: translateY(140%);
+    transform: translateY(100%);
   }
 }
 @media (max-width: 1023px) {
   body:has([data-action-bar]) footer {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 }
 

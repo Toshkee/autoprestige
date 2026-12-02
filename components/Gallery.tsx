@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ViewTransition, useEffect, useRef, useState } from "react";
-import { blurBg, pad2 } from "@/lib/format";
+import { blurBg } from "@/lib/format";
 import type { Pic } from "@/lib/photos";
 import { ArrowIcon, ArrowLeftIcon, CloseIcon, ShareIcon } from "./icons";
+import { openShare } from "./ShareCar";
 
 /**
  * Car photos: swipe on phones (arrows + thumbnails on computers), tap for fullscreen.
@@ -75,17 +76,9 @@ export function Gallery({ slug, name, pics, sold }: { slug: string; name: string
     else router.push("/#ponuda");
   };
 
-  const share = async () => {
-    const data = { title: document.title, url: window.location.href };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else await navigator.clipboard.writeText(data.url);
-    } catch {}
-  };
-
   return (
     <section aria-label="Fotografije">
-      <div className="group/stage relative overflow-hidden bg-panel lg:rounded-3xl">
+      <div className="group/stage relative overflow-hidden bg-coal">
         <div
           ref={track}
           onScroll={onScroll}
@@ -127,20 +120,20 @@ export function Gallery({ slug, name, pics, sold }: { slug: string; name: string
         <FloatButton onClick={back} label="Nazad" className="left-3 lg:hidden">
           <ArrowLeftIcon />
         </FloatButton>
-        <FloatButton onClick={share} label="Podijeli" className="right-3">
+        <FloatButton onClick={openShare} label="Podijeli" className="right-3">
           <ShareIcon />
         </FloatButton>
         {sold && (
 <span className="stamp text-sm md:text-base">Prodato</span>
         )}
 
-        <div ref={dots} className="no-scrollbar absolute bottom-9 left-1/2 lg:bottom-4 flex max-w-[60%] -translate-x-1/2 gap-[5px] overflow-hidden" aria-hidden>
+        <div ref={dots} className="no-scrollbar absolute bottom-4 left-1/2 flex max-w-[60%] -translate-x-1/2 gap-[5px] overflow-hidden" aria-hidden>
           {pics.map((p, i) => (
-            <i key={p.src} className={`h-1.5 flex-none rounded-full transition-all duration-300 ${i === index ? "w-[18px] bg-white" : "w-1.5 bg-white/40"}`} />
+            <i key={p.src} className={`h-[3px] flex-none transition-all duration-300 ${i === index ? "w-6 bg-white" : "w-2.5 bg-white/45"}`} />
           ))}
         </div>
-        <span className="absolute right-3 bottom-8 rounded-full bg-ink/60 px-2.5 py-1 text-[11px] lg:bottom-3 tracking-[0.08em] text-white/70 tabular-nums">
-          <b className="font-semibold text-white">{pad2(index + 1)}</b>/{pad2(total)}
+        <span className="absolute right-3 bottom-3 bg-night/70 px-2 py-1 text-[11px] tracking-[0.08em] text-fg tabular-nums">
+          <b className="font-semibold">{index + 1}</b> / {total}
         </span>
 
         {total > 1 && (
@@ -164,7 +157,7 @@ export function Gallery({ slug, name, pics, sold }: { slug: string; name: string
             onClick={() => go(i)}
             aria-label={`Fotografija ${i + 1}`}
             aria-current={i === index}
-            className={`relative aspect-[3/4] w-[72px] flex-none overflow-hidden rounded-xl bg-panel transition-opacity ${i === index ? "opacity-100" : "opacity-40 hover:opacity-90"}`}
+            className={`relative aspect-[3/4] w-[72px] flex-none overflow-hidden bg-coal outline-offset-2 outline-fg transition-opacity ${i === index ? "opacity-100 outline-2" : "opacity-50 hover:opacity-100"}`}
           >
             <Image src={pic.src} alt="" fill sizes="72px" className="object-cover" />
           </button>
@@ -189,8 +182,8 @@ export function Gallery({ slug, name, pics, sold }: { slug: string; name: string
             </div>
           ))}
         </div>
-        <span className="absolute top-5 left-4 rounded-full bg-ink/60 px-2.5 py-1 text-[11px] tracking-[0.08em] text-white/70 tabular-nums">
-          <b className="font-semibold text-white">{pad2(v + 1)}</b>/{pad2(total)}
+        <span className="absolute top-5 left-4 bg-white/10 px-2 py-1 text-[11px] tracking-[0.08em] text-white/70 tabular-nums">
+          <b className="font-semibold text-white">{v + 1}</b> / {total}
         </span>
         <FloatButton onClick={() => viewer.current?.close()} label="Zatvori" className="right-3">
           <CloseIcon />
@@ -206,7 +199,7 @@ function FloatButton({ onClick, label, className, children }: { onClick: () => v
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`press absolute top-3 z-10 grid size-10 place-items-center rounded-full bg-ink/60 text-white ${className}`}
+      className={`press absolute top-3 z-10 grid size-10 place-items-center bg-night/70 text-fg ${className}`}
     >
       {children}
     </button>
@@ -219,7 +212,7 @@ function ArrowButton({ onClick, label, className, children }: { onClick: () => v
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-ink/60 text-white opacity-0 transition-opacity duration-300 group-hover/stage:opacity-100 hover:bg-ink/90 focus-visible:opacity-100 lg:grid ${className}`}
+      className={`absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center bg-night/70 text-fg opacity-0 transition-opacity duration-300 group-hover/stage:opacity-100 hover:bg-fg hover:text-night focus-visible:opacity-100 lg:grid ${className}`}
     >
       {children}
     </button>

@@ -1,13 +1,16 @@
 import { Marketplace } from "@/components/Marketplace";
+import { Marquee } from "@/components/Marquee";
 import { Showroom } from "@/components/Showroom";
 import { forSaleCards, listing } from "@/lib/listing";
 
-/** One screen: the cars for sale up top, then the whole offer as a marketplace */
+/** The cars for sale, cinematic; a moving band; then the catalogue (for sale, services, sold) */
 export default function Home() {
+  const forSale = forSaleCards();
   return (
     <>
       <h1 className="sr-only">Auto Prestige — uvoz i prodaja automobila, Podgorica</h1>
-      <Showroom cars={forSaleCards()} />
+      <Showroom cars={forSale} />
+      <Marquee items={["Uvoz po želji", "Lizing", `${forSale.length} u ponudi`, "Podgorica", "Vožnja bez ograničenja"]} />
       <Marketplace cars={listing()} />
     </>
   );
