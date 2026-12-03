@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
-import { CloseIcon, SearchIcon } from "@/components/icons";
+import { useMemo, useOptimistic, useState, useTransition } from "react";
+import { CloseIcon, SearchIcon, StarIcon } from "@/components/icons";
 import { fmtPrice } from "@/lib/format";
-import { changeStatus } from "./actions";
+import { changeStatus, toggleFeatured } from "./actions";
 
 export type AdminRow = {
   slug: string;
@@ -14,13 +14,15 @@ export type AdminRow = {
   price: number | null;
   sold: boolean;
   coming: boolean;
+  /** Starred: shown in the home page slider */
+  featured: boolean;
   cover: string | null;
   photos: number;
 };
 
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-/** All cars: search, open one to edit, or mark it sold / back on sale with one tap */
+/** All cars: search, open one to edit, star it for the slider, or mark it sold / back on sale with one tap */
 export function AdminCarList({ cars }: { cars: AdminRow[] }) {
   const [q, setQ] = useState("");
   const shown = useMemo(() => {
@@ -30,6 +32,7 @@ export function AdminCarList({ cars }: { cars: AdminRow[] }) {
   const forSale = shown.filter((c) => !c.sold && !c.coming);
   const coming = shown.filter((c) => c.coming);
   const sold = shown.filter((c) => c.sold);
+  const starred = cars.filter((c) => c.featured && !c.sold).length;
 
   return (
     <>
@@ -50,6 +53,15 @@ export function AdminCarList({ cars }: { cars: AdminRow[] }) {
           </button>
         )}
       </label>
+
+      <p className="mt-4 flex items-start gap-2 text-[13px] leading-snug text-mute">
+        <StarIcon on width={15} height={15} className="mt-px flex-none text-fg" />
+        <span>
+          {starred
+            ? `Slider na početnoj: ${starred} ${starred === 1 ? "vozilo" : "vozila"} sa zvjezdicom.`
+            : "Slider na početnoj prikazuje 5 najnovijih. Dodajte zvjezdicu da sami izaberete."}
+        </span>
+      </p>
 
       <Group title="U ponudi" cars={forSale} />
       <Group title="U dolasku" cars={coming} />
@@ -77,7 +89,16 @@ function Group({ title, cars }: { title: string; cars: AdminRow[] }) {
 
 function Row({ car }: { car: AdminRow }) {
   const [pending, start] = useTransition();
+  const [starring, startStar] = useTransition();
+  const [featured, setFeatured] = useOptimistic(car.featured);
   const [error, setError] = useState<string | null>(null);
+  const star = () =>
+    startStar(async () => {
+      setError(null);
+      setFeatured(!featured);
+      const res = await toggleFeatured(car.slug, !featured);
+      if (res.error) setError(res.error);
+    });
   // Sold -> back on sale; coming -> arrived (on sale); on sale -> sold
   const next = car.sold || car.coming ? "sale" : "sold";
   const toggle = () =>
@@ -101,6 +122,21 @@ function Row({ car }: { car: AdminRow }) {
           {error && <span className="block text-[13px] text-[#ff6b66]">{error}</span>}
         </span>
       </Link>
+      {!car.sold && (
+        <button
+          type="button"
+          onClick={star}
+          disabled={starring}
+          aria-pressed={featured}
+          aria-label={featured ? "Ukloni iz slidera" : "Dodaj u slider"}
+          title={featured ? "Ukloni iz slidera" : "Dodaj u slider"}
+          className={`press grid size-11 flex-none place-items-center border transition-colors ${
+            featured ? "border-fg bg-fg text-night" : "border-line-2 text-mute hover:border-fg hover:text-fg"
+          }`}
+        >
+          <StarIcon on={featured} width={18} height={18} />
+        </button>
+      )}
       <button
         type="button"
         onClick={toggle}

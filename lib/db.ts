@@ -20,7 +20,7 @@ export const getCars = cache(async (): Promise<Car[]> => {
   const { env } = await getCloudflareContext({ async: true });
   const [cars, photos] = await env.DB.batch([
     env.DB.prepare(
-      `SELECT slug, make, model, year, km, hp, engine, fuel, transmission, body, drive, color, price, sold, coming, badge, description
+      `SELECT slug, make, model, year, km, hp, engine, fuel, transmission, body, drive, color, price, sold, coming, featured_at AS featuredAt, badge, description
        FROM cars ORDER BY listed DESC`,
     ),
     env.DB.prepare("SELECT car_slug, key, w, h, blur FROM photos ORDER BY car_slug, position"),

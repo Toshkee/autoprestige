@@ -9,6 +9,7 @@ import {
   discardPhotos,
   parseCarForm,
   type Status,
+  setFeatured,
   setStatus,
   storePhoto,
   updateCar,
@@ -83,6 +84,17 @@ export async function changeStatus(slug: string, status: Status): Promise<{ erro
   await requireAdmin();
   try {
     if (!(await setStatus(slug, status))) return { error: "Ovo vozilo više ne postoji." };
+  } catch {
+    return { error: SAVE_FAILED };
+  }
+  refresh();
+  return {};
+}
+
+export async function toggleFeatured(slug: string, on: boolean): Promise<{ error?: string }> {
+  await requireAdmin();
+  try {
+    if (!(await setFeatured(slug, on))) return { error: "Ovo vozilo više ne postoji ili je prodato." };
   } catch {
     return { error: SAVE_FAILED };
   }

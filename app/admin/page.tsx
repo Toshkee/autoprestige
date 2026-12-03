@@ -14,6 +14,7 @@ export default async function AdminHome(props: PageProps<"/admin">) {
     price: c.price,
     sold: c.sold,
     coming: c.coming,
+    featured: Boolean(c.featuredAt),
     cover: c.pics[0]?.src ?? null,
     photos: c.pics.length,
   }));

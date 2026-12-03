@@ -182,3 +182,13 @@ export const FilterIcon = (p: P) => (
     <circle cx="8" cy="17" r="2" />
   </Svg>
 );
+
+/** Five-point star; filled when `on` (picked for the home page slider) */
+export const StarIcon = ({ on, ...p }: P & { on?: boolean }) => (
+  <Svg {...p}>
+    <path
+      d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9Z"
+      fill={on ? "currentColor" : "none"}
+    />
+  </Svg>
+);

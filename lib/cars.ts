@@ -33,6 +33,8 @@ export type Car = {
   sold: boolean;
   /** On its way to the showroom: listed with a "U dolasku" label (never also sold) */
   coming: boolean;
+  /** Picked for the home page slider: when it was picked (slider order), or null */
+  featuredAt: string | null;
   badge: Badge | null;
   description: string | null;
   pics: Pic[];

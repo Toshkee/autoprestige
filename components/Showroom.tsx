@@ -11,7 +11,7 @@ import { ArrowIcon, ArrowLeftIcon } from "./icons";
 const SECONDS = 5;
 
 /**
- * The top of the home page: the cars for sale, one at a time, moving on by themselves.
+ * The top of the home page: the cars starred in the admin (or the newest ones), one at a time, moving on by themselves.
  * Phones: full-width photo you swipe, fading into the page. Computers: the name and price on the left,
  * the photo on the right melting into the black.
  */

@@ -47,4 +47,14 @@ export const listing = async () => {
   return [...cars.filter((c) => !c.sold), ...cars.filter((c) => c.sold)].map(toCard);
 };
 export const forSaleCards = async () => (await getCars()).filter((c) => !c.sold).map(toCard);
+
+/** How many of the newest cars the slider shows when none are starred in the admin */
+const NEWEST = 5;
+
+/** The home page slider: the cars starred in the admin (in the order they were starred), or else the newest few */
+export const showroomCards = async () => {
+  const forSale = (await getCars()).filter((c) => !c.sold);
+  const starred = forSale.filter((c) => c.featuredAt).sort((a, b) => a.featuredAt!.localeCompare(b.featuredAt!));
+  return (starred.length ? starred : forSale.slice(0, NEWEST)).map(toCard);
+};
 export { conditionOf, getCar, getCars, type Car };

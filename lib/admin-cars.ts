@@ -222,6 +222,8 @@ export async function updateCar(slug: string, c: CarFields, photos: PhotoInput[]
          drive = ?, color = ?, price = ?, sold = ?, coming = ?, badge = ?, description = ?, updated_at = datetime('now')
        WHERE slug = ?`,
     ).bind(...carValues(c), slug),
+    // a sold car leaves the slider (and does not come back by itself if put on sale again)
+    env.DB.prepare("UPDATE cars SET featured_at = NULL WHERE slug = ? AND sold = 1").bind(slug),
     ...photoRows(env, slug, photos),
   ]);
   if (res.meta.changes !== 1) return { ok: false, error: GONE };
@@ -273,8 +275,26 @@ export type Status = "sale" | "coming" | "sold";
 export async function setStatus(slug: string, status: Status): Promise<boolean> {
   if (!SLUG.test(slug) || !["sale", "coming", "sold"].includes(status)) return false;
   const env = await cf();
-  const res = await env.DB.prepare("UPDATE cars SET sold = ?, coming = ?, updated_at = datetime('now') WHERE slug = ?")
-    .bind(status === "sold" ? 1 : 0, status === "coming" ? 1 : 0, slug)
+  const sold = status === "sold" ? 1 : 0;
+  const res = await env.DB.prepare(
+    `UPDATE cars SET sold = ?, coming = ?, featured_at = CASE WHEN ? = 1 THEN NULL ELSE featured_at END, updated_at = datetime('now')
+     WHERE slug = ?`,
+  )
+    .bind(sold, status === "coming" ? 1 : 0, sold, slug)
+    .run();
+  return res.meta.changes === 1;
+}
+
+/** Star in the list: puts a car in the home page slider (at the end) or takes it out. Sold cars cannot be picked. */
+export async function setFeatured(slug: string, on: boolean): Promise<boolean> {
+  if (!SLUG.test(slug)) return false;
+  const env = await cf();
+  const res = await env.DB.prepare(
+    on
+      ? "UPDATE cars SET featured_at = strftime('%Y-%m-%d %H:%M:%f', 'now') WHERE slug = ? AND sold = 0"
+      : "UPDATE cars SET featured_at = NULL WHERE slug = ?",
+  )
+    .bind(slug)
     .run();
   return res.meta.changes === 1;
 }
