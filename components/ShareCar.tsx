@@ -131,7 +131,7 @@ function ShareSheet({ car, prep, onClose }: { car: ShareCarData; prep: ReturnTyp
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 pt-5 pb-4">
           <div className="min-w-0">
             <p className="eyebrow">Podijeli</p>
-            <p className="display mt-2 truncate text-[20px] leading-none">{car.model}</p>
+            <p className="display mt-2 truncate pb-[0.12em] text-[20px] leading-none">{car.model}</p>
             <p className="mt-1.5 text-[13px] text-mute">
               {car.make} · {car.year}
             </p>

@@ -25,7 +25,7 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
           The cars stand in the lower half of the photos: the photo sits a bit higher than the card,
           so the text below lands on the floor instead of on the car. */}
       {car.cover && (
-        <span className="absolute inset-x-0 -top-[12%] bottom-[12%]">
+        <span className="absolute inset-x-0 -top-[12%] bottom-[12%] [mask-image:linear-gradient(180deg,#000_78%,transparent)]">
           <ViewTransition name={`car-${car.slug}`} share="morph" default="none">
             <Image
               src={car.cover.src}
@@ -63,10 +63,10 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
         <span className="truncate text-[10px] tracking-[0.2em] text-fg/60 uppercase @[340px]:text-[11px]">
           {car.make} · {car.year}
         </span>
-        <span className="mt-1 line-clamp-2 text-[15px] leading-tight font-semibold @[340px]:display @[340px]:text-[24px]">
+        <span className="mt-1 line-clamp-2 text-[15px] leading-[1.2] font-semibold @[340px]:text-[24px] @[340px]:leading-[1.15] @[340px]:tracking-[-0.025em]">
           {car.model}
         </span>
-        <span className={`mt-3 flex items-center gap-2 ${car.sold ? "gap-3" : "justify-between"}`}>
+        <span className={`mt-3 flex items-center gap-2 @[340px]:mt-4 ${car.sold ? "gap-3" : "justify-between"}`}>
           {car.sold ? (
             <>
               <span className="tag-sold py-1 pr-[calc(10px-0.2em)] pl-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase @[300px]:text-[11px]">
