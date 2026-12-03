@@ -12,7 +12,9 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "photos": "node scripts/fetch-photos.ts"
+    "photos": "node scripts/seed/fetch-photos.ts",
+    "db:migrate": "wrangler d1 migrations apply autoprestige --local",
+    "db:seed": "npm run db:migrate && node scripts/seed/seed.ts"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",

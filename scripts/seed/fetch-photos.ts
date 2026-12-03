@@ -1,14 +1,14 @@
 // Copies every car photo from the old autoprestige.me into this project, resized:
 //   public/cars/<slug>/NN-640.webp   (cards, thumbnails)
 //   public/cars/<slug>/NN-1280.webp  (car page, fullscreen)
-// and writes lib/photos.json with each photo's size and a tiny blurred preview.
+// and writes scripts/seed/photos.json with each photo's size and a tiny blurred preview.
 //
 //   node scripts/fetch-photos.ts          (skips photos already done)
 //
 // Placeholder for the UI phase: once the admin exists these move to Cloudflare R2.
 import { mkdir, readFile, writeFile, access } from "node:fs/promises";
 import sharp from "sharp";
-import { allCars } from "../lib/cars.ts";
+import { allCars } from "./cars.ts";
 
 const SIZES = [640, 1280] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -16,7 +16,7 @@ const exists = (p: string) => access(p).then(() => true, () => false);
 
 type Out = { w: number; h: number; blur: string };
 const manifest: Record<string, Out[]> = {};
-const prev: Record<string, Out[]> = JSON.parse(await readFile("lib/photos.json", "utf8").catch(() => "{}"));
+const prev: Record<string, Out[]> = JSON.parse(await readFile("scripts/seed/photos.json", "utf8").catch(() => "{}"));
 
 async function one(slug: string, url: string, i: number): Promise<Out> {
   const dir = `public/cars/${slug}`;
@@ -61,5 +61,5 @@ for (const car of allCars) {
   process.stdout.write(`\r${n}/${total} ${car.slug.padEnd(40)}`);
 }
 
-await writeFile("lib/photos.json", JSON.stringify(manifest));
+await writeFile("scripts/seed/photos.json", JSON.stringify(manifest));
 console.log(`\ndone: ${n} photos`);

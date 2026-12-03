@@ -14,6 +14,16 @@
     "binding": "ASSETS"
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "autoprestige" }],
-  // The database (D1) and photo storage (R2) are added with the admin panel
+  // Cars and their photo list (created in EEUR, closest to Podgorica)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "autoprestige",
+      "database_id": "5b217b36-2810-4a4d-90d0-a4b69072cb5a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Photos added in the admin (640 and 1280px copies); the first 18 cars' photos stay in public/cars
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "autoprestige-photos" }],
   "observability": { "enabled": true }
 }

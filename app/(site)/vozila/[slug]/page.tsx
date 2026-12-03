@@ -21,36 +21,31 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 import { fmtKm, fmtPrice } from "@/lib/format";
-import { allCars, conditionOf, forSaleCards, getCar } from "@/lib/listing";
-import { picsOf } from "@/lib/photos";
+import { conditionOf, forSaleCards, getCar } from "@/lib/listing";
 import type { ShareCarData } from "@/lib/share/types";
 import { site, waLink } from "@/lib/site";
 
-// Every car page is pre-rendered (cars come from lib/cars.ts for now)
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return allCars.map((c) => ({ slug: c.slug }));
-}
+// Rendered per request from D1 (lib/db.ts), so admin changes show right away
 
 export async function generateMetadata(props: PageProps<"/vozila/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const car = getCar(slug);
+  const car = await getCar(slug);
   if (!car) return {};
-  const cover = picsOf(slug)[0];
+  const cover = car.pics[0];
   const name = `${car.make} ${car.model}`;
   return {
     title: `${name} ${car.year}`,
     description: `${name} (${car.year}) · ${fmtKm(car.km)} · ${car.hp} KS · ${car.engine}. ${car.sold ? "Prodato" : fmtPrice(car.price)}. Auto Prestige Podgorica.`,
-    openGraph: cover ? { images: [cover.src.replace(/\.webp$/, "-1280.webp")] } : undefined,
+    openGraph: cover ? { images: [cover.src.replace(/\.(webp|jpg)$/, "-1280.$1")] } : undefined,
   };
 }
 
 export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
   const { slug } = await props.params;
-  const car = getCar(slug);
+  const car = await getCar(slug);
   if (!car) notFound();
 
-  const pics = picsOf(slug);
+  const pics = car.pics;
   const shareData: ShareCarData = {
     slug,
     make: car.make,
@@ -64,7 +59,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
     price: car.price,
     sold: car.sold,
     description: car.description ?? null,
-    photos: pics.map((p) => p.src.replace(/\.webp$/, "-1280.webp")),
+    photos: pics.map((p) => p.src.replace(/\.(webp|jpg)$/, "-1280.$1")),
   };
   const name = `${car.make} ${car.model}`;
   const url = `${site.url}/vozila/${slug}`;
@@ -74,7 +69,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
   const price = car.sold ? "Prodato" : fmtPrice(car.price);
 
   // Same brand first, then the rest of the offer
-  const offer = forSaleCards().filter((c) => c.slug !== slug);
+  const offer = (await forSaleCards()).filter((c) => c.slug !== slug);
   const more = [...offer.filter((c) => c.make === car.make), ...offer.filter((c) => c.make !== car.make)].slice(0, 6);
 
   // Only what we know about this car (no rows of dashes)

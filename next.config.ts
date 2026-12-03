@@ -2,6 +2,10 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Admin photo uploads: one photo in 2 sizes per request (made small on the phone first)
+    serverActions: { bodySizeLimit: "8mb" },
+  },
   images: {
     // Ready-made sizes stored with each photo (lib/image-loader.ts): no paid resizing on any host
     loader: "custom",

@@ -12,4 +12,4 @@ export const vozila = (count: number) => (count % 10 === 1 && count % 100 !== 11
  * The tiny preview under a photo while it loads, as a plain background image.
  * (next/image's own blur placeholder is an SVG blur filter: costly to draw while scrolling.)
  */
-export const blurBg = (blur: string) => ({ backgroundImage: `url(${blur})`, backgroundSize: "cover" });
+export const blurBg = (blur: string) => (blur ? { backgroundImage: `url(${blur})`, backgroundSize: "cover" } : undefined);

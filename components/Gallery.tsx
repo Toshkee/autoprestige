@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ViewTransition, useEffect, useRef, useState } from "react";
 import { blurBg } from "@/lib/format";
-import type { Pic } from "@/lib/photos";
+import type { Pic } from "@/lib/cars";
 import { ArrowIcon, ArrowLeftIcon, CloseIcon, ShareIcon } from "./icons";
 import { openShare } from "./ShareCar";
 
