@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CarCard } from "@/components/CarCard";
 import { ComingLabel } from "@/components/ComingLabel";
 import { Gallery } from "@/components/Gallery";
+import { JsonLd } from "@/components/JsonLd";
 import { ShareCar } from "@/components/ShareCar";
 import {
   ArrowIcon,
@@ -22,9 +23,12 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 import { fmtKm, fmtPrice } from "@/lib/format";
+import { bigSrc } from "@/lib/cars";
 import { conditionOf, forSaleCards, getCar } from "@/lib/listing";
+import { origin } from "@/lib/origin";
+import { carLd } from "@/lib/seo";
 import type { ShareCarData } from "@/lib/share/types";
-import { site, waLink } from "@/lib/site";
+import { shareImage, site, siteOg, waLink } from "@/lib/site";
 
 // Rendered per request from D1 (lib/db.ts), so admin changes show right away
 
@@ -34,10 +38,23 @@ export async function generateMetadata(props: PageProps<"/vozila/[slug]">): Prom
   if (!car) return {};
   const cover = car.pics[0];
   const name = `${car.make} ${car.model}`;
+  const title = `${name} ${car.year}`;
+  const specs = [car.km !== null && fmtKm(car.km), `${car.hp} KS`, car.engine, car.fuel].filter(Boolean).join(" · ");
+  const status = car.sold ? "Prodato" : car.coming ? `U dolasku · ${fmtPrice(car.price)}` : fmtPrice(car.price);
+  const description = `${title} · ${specs}. ${status}. Auto Prestige Podgorica.`;
+  const url = `/vozila/${slug}`;
   return {
-    title: `${name} ${car.year}`,
-    description: `${name} (${car.year}) · ${fmtKm(car.km)} · ${car.hp} KS · ${car.engine}. ${car.sold ? "Prodato" : fmtPrice(car.price)}. Auto Prestige Podgorica.`,
-    openGraph: cover ? { images: [cover.src.replace(/\.(webp|jpg)$/, "-1280.$1")] } : undefined,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      ...siteOg,
+      title: `${title} | Auto Prestige`,
+      description,
+      url,
+      images: cover ? [{ url: bigSrc(cover.src), alt: title }] : [shareImage],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -47,6 +64,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
   if (!car) notFound();
 
   const pics = car.pics;
+  const base = await origin();
   const shareData: ShareCarData = {
     slug,
     make: car.make,
@@ -61,7 +79,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
     sold: car.sold,
     coming: car.coming,
     description: car.description ?? null,
-    photos: pics.map((p) => p.src.replace(/\.(webp|jpg)$/, "-1280.$1")),
+    photos: pics.map((p) => bigSrc(p.src)),
   };
   const name = `${car.make} ${car.model}`;
   const url = `${site.url}/vozila/${slug}`;
@@ -92,6 +110,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
 
   return (
     <div>
+      <JsonLd data={carLd(car, base)} />
       <article className="pt-[var(--header)] lg:mx-auto lg:grid lg:max-w-[1440px] lg:grid-cols-[minmax(0,1.3fr)_minmax(380px,1fr)] lg:items-start lg:gap-14 lg:px-gutter lg:pt-[calc(var(--header)+28px)]">
         <Gallery slug={slug} name={name} pics={pics} sold={car.sold} />
 

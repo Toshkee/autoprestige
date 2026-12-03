@@ -35,6 +35,8 @@ export type Car = {
   coming: boolean;
   /** Picked for the home page slider: when it was picked (slider order), or null */
   featuredAt: string | null;
+  /** Last change in the admin (D1 "YYYY-MM-DD HH:MM:SS", UTC): for the sitemap */
+  updatedAt: string;
   badge: Badge | null;
   description: string | null;
   pics: Pic[];
@@ -47,4 +49,7 @@ export const conditionOf = (c: Pick<Car, "badge" | "km">): "Novo" | "Polovno" =>
  * Site address of a stored photo. The first 18 cars' photos are static files (public/cars/...),
  * photos added in the admin come from R2 through app/p/[...key]/route.ts.
  */
+/** The large (1280px) copy of a photo, for share previews and search engines */
+export const bigSrc = (src: string) => src.replace(/\.(webp|jpg)$/, "-1280.$1");
+
 export const photoSrc = (key: string) => (key.startsWith("photos/") ? `/p/${key}` : `/${key}`);

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Montserrat } from "next/font/google";
-import { site } from "@/lib/site";
+import { isLive, origin } from "@/lib/origin";
+import { shareImage, siteOg } from "@/lib/site";
 import "./globals.css";
 
 // Self-hosted by next/font (no request to Google). One calm font for everything but the logo.
@@ -18,17 +19,23 @@ const logoFont = Montserrat({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? site.url),
+// Addresses in share previews follow the address the site is visited at; only the real domain may be indexed
+export async function generateMetadata(): Promise<Metadata> {
+  const base = await origin();
+  return {
+  metadataBase: new URL(base),
   title: {
     default: "Auto Prestige — Uvoz i prodaja automobila | Podgorica",
     template: "%s | Auto Prestige",
   },
   description:
     "Auto Prestige Podgorica — uvoz i prodaja premium automobila po želji kupca. Mogućnost kupovine preko lizinga.",
-  icons: { icon: "/img/emblem.png", apple: "/img/logo.png" },
-  openGraph: { siteName: "Auto Prestige", locale: "sr_ME", type: "website", images: ["/img/logo.png"] },
-};
+  // Icons: app/favicon.ico, app/icon.png and app/apple-icon.png (the silver "P" badge)
+  openGraph: { ...siteOg, images: [shareImage] },
+  twitter: { card: "summary_large_image" },
+  ...(isLive(base) ? {} : { robots: { index: false, follow: false } }),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0b0b0c",
