@@ -14,7 +14,7 @@ export default async function EditCar(props: PageProps<"/admin/vozila/[slug]">) 
     <>
       <BackLink />
       <p className="eyebrow mt-4">{car.make} · {car.year}</p>
-      <h1 className="display chrome mt-2 mb-8 text-[32px] leading-none lg:text-[40px]">{car.model}</h1>
+      <h1 className="display mt-2 mb-8 text-[26px] leading-none lg:text-[32px]">{car.model}</h1>
       <CarForm
         key={slug}
         makes={makes}

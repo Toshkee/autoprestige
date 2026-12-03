@@ -106,9 +106,9 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
             )}
             {car.make} · {car.year}
           </p>
-          <h1 className="display chrome mt-3 animate-fade-up text-[clamp(30px,8.6vw,52px)] lg:text-[clamp(36px,3.4vw,56px)]">{car.model}</h1>
+          <h1 className="display mt-3 animate-fade-up text-[clamp(26px,7vw,40px)] lg:text-[clamp(32px,2.6vw,44px)]">{car.model}</h1>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className={`wide animate-fade-up text-[32px] font-semibold tabular-nums [animation-delay:40ms] lg:text-[42px] ${car.sold ? "text-sold" : ""}`}>{price}</p>
+            <p className={`animate-fade-up text-[28px] font-semibold tracking-[-0.02em] tabular-nums [animation-delay:40ms] lg:text-[34px] ${car.sold ? "text-sold" : ""}`}>{price}</p>
             <ShareCar car={shareData} />
           </div>
 
@@ -155,7 +155,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
       {more.length > 0 && (
         <section className="mx-auto mt-16 max-w-[1440px] lg:mt-28">
           <div className="mx-[var(--gutter)] mb-5 flex items-end justify-between border-b border-fg/60 pb-3">
-            <h2 className="display chrome text-[24px] lg:text-[40px]">Još iz ponude</h2>
+            <h2 className="display text-[22px] lg:text-[30px]">Još iz ponude</h2>
             <Link href="/#ponuda" className="group inline-flex items-center gap-1.5 pb-1 text-[12px] font-semibold tracking-[0.14em] uppercase">
               Sve <ArrowIcon width={14} height={14} className="transition-transform group-hover:translate-x-1" />
             </Link>
@@ -176,7 +176,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
         className="fixed inset-x-0 bottom-0 z-40 flex animate-[bar-in_0.35s_cubic-bezier(0.22,1,0.36,1)_0.1s_both] items-center gap-2 border-t border-line-2 bg-night px-gutter pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] lg:hidden"
       >
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="wide text-[17px] leading-tight font-semibold tabular-nums">{price}</span>
+          <span className="text-[17px] leading-tight font-semibold tabular-nums">{price}</span>
           <small className="truncate text-[11px] text-mute">{name}</small>
         </div>
         <a href={site.phoneHref} aria-label="Pozovi" className="press grid size-12 flex-none place-items-center border border-line-2">

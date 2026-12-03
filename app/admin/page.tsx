@@ -23,7 +23,7 @@ export default async function AdminHome(props: PageProps<"/admin">) {
       <div className="flex items-end justify-between gap-3">
         <div>
           <p className="eyebrow">Admin</p>
-          <h1 className="display chrome mt-2 text-[34px] leading-none lg:text-[44px]">Vozila</h1>
+          <h1 className="display mt-2 text-[28px] leading-none lg:text-[34px]">Vozila</h1>
         </div>
         <Link href="/admin/vozila/novo" className="btn btn-primary h-11 px-4">
           <span className="text-lg leading-none">+</span> Dodaj vozilo

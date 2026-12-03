@@ -28,15 +28,14 @@ export async function carPdf({ car, url, photos }: { car: ShareCarData; url: str
   pdf.setTitle(`${name} ${car.year} – Auto Prestige`);
   pdf.setAuthor("Auto Prestige");
 
-  const [regularB, boldB, wideB, logoB, emblemB] = await Promise.all([
-    fetchBytes("/fonts/archivo-regular.ttf"),
-    fetchBytes("/fonts/archivo-bold.ttf"),
-    fetchBytes("/fonts/archivo-wide.ttf"),
+  const [regularB, boldB, logoB, emblemB] = await Promise.all([
+    fetchBytes("/fonts/inter-tight-regular.ttf"),
+    fetchBytes("/fonts/inter-tight-semibold.ttf"),
     fetchBytes("/fonts/montserrat-medium.ttf"),
     fetchBytes("/img/emblem.png"),
   ]);
-  const [regular, bold, wide, logoFont] = await Promise.all(
-    [regularB, boldB, wideB, logoB].map((b) => pdf.embedFont(b, { subset: true })),
+  const [regular, bold, logoFont] = await Promise.all(
+    [regularB, boldB, logoB].map((b) => pdf.embedFont(b, { subset: true })),
   );
 
   const page = pdf.addPage([W, H]);
@@ -81,17 +80,17 @@ export async function carPdf({ car, url, photos }: { car: ShareCarData; url: str
   // ---------- Title ----------
   const kicker = `${car.make} · ${car.year}${car.coming && !car.sold ? " · U dolasku" : ""}`.toUpperCase();
   write(kicker, M, 118, 9, regular, mute, 1.6);
-  write(fit(car.model.toUpperCase(), wide, 28, W - 2 * M), M, 152, 28, wide, ink);
+  write(fit(car.model, bold, 26, W - 2 * M), M, 152, 26, bold, ink);
 
   // Price tag with the top-left corner cut off (the site's tag)
   const price = car.sold ? "PRODATO" : fmtPrice(car.price);
   const ps = 15;
-  const tw = widthOf(price, wide, ps, car.sold ? 2 : 0) + 30;
+  const tw = widthOf(price, bold, ps, car.sold ? 2 : 0) + 30;
   const tt = 166;
   const th = 30;
   const cut = 7;
   page.drawSvgPath(`M ${cut} 0 L ${tw} 0 L ${tw} ${th} L 0 ${th} L 0 ${cut} Z`, { x: M, y: at(tt), color: car.sold ? red : night });
-  write(price, M + 16, tt + 20.5, ps, wide, rgb(1, 1, 1), car.sold ? 2 : 0);
+  write(price, M + 16, tt + 20.5, ps, bold, rgb(1, 1, 1), car.sold ? 2 : 0);
 
   // ---------- Photos and specs ----------
   // Cover sharp enough for print, the small ones smaller

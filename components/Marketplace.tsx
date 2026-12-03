@@ -222,7 +222,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
         ) : (
           <div className="cut relative grid justify-items-start gap-3 border border-line bg-coal p-6 lg:p-10">
             <span className="cut-line bg-line" aria-hidden />
-            <p className="display chrome text-[26px]">Nema ga u ponudi?</p>
+            <p className="display text-[22px]">Nema ga u ponudi?</p>
             <p className="text-mute">Pišite nam šta tražite — dovezemo ga po želji.</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <a href={waLink(q ? `Zdravo, tražim: ${q}` : undefined)} target="_blank" rel="noopener" className="btn btn-wa h-11">
@@ -242,7 +242,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
               id="uvoz"
               Icon={CarIcon}
               title="Uvoz po želji"
-              text="Nema ga u ponudi? Recite koji auto tražite — pronađemo ga i dovezemo."
+              text="Nema ga u ponudi? Recite koji auto tražite — mi ga dovozimo."
               cta="Pošalji upit"
               message="Zdravo, zanima me uvoz automobila po želji."
             />
@@ -250,7 +250,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
               id="lizing"
               Icon={CardIcon}
               title="Lizing"
-              text="Vozite odmah, plaćajte na rate. Pitajte za uslove za vaš auto."
+              text="Mogućnost kupovine na lizing. Pitajte za uslove za vaš auto."
               cta="Pitaj za uslove"
               message="Zdravo, zanima me kupovina preko lizinga."
             />
@@ -275,13 +275,13 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
   );
 }
 
-/** Section title: small label and a big chrome word, the count on the right */
+/** Section title: small label and a big word, the count on the right */
 function Heading({ eyebrow, title, n, note }: { eyebrow: string; title: string; n: number; note?: string }) {
   return (
     <div className="flex items-end justify-between gap-4 pt-12 pb-6 lg:pt-20 lg:pb-9">
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="display chrome mt-3 text-[clamp(34px,9vw,88px)] leading-[0.88]">{title}</h2>
+        <h2 className="display mt-3 text-[clamp(30px,7vw,60px)] leading-none">{title}</h2>
       </div>
       <p className="max-w-[220px] pb-1 text-right text-[13px] text-mute">
         <b key={n} className="inline-block animate-fade-up font-semibold text-fg tabular-nums">{n}</b> {note ?? vozila(n)}
@@ -320,7 +320,7 @@ function Service({ id, Icon, title, text, cta, message }: { id: string; Icon: ty
     >
       <span className="cut-line bg-line" aria-hidden />
       <Icon width={30} height={30} className="text-fg/70" />
-      <span className="display chrome mt-6 text-[clamp(30px,7vw,56px)] leading-[0.95]">{title}</span>
+      <span className="display mt-6 text-[clamp(24px,5vw,36px)]">{title}</span>
       <span className="mt-3 max-w-[340px] text-[15px] leading-relaxed text-fg/70">{text}</span>
       <span className="relative mt-auto inline-flex items-center gap-3 self-start border-b border-fg/40 pt-8 pb-1.5 text-[12px] font-semibold tracking-[0.18em] uppercase transition-colors group-hover:border-fg">
         {cta} <ArrowIcon width={16} height={16} className="transition-transform duration-300 group-hover:translate-x-1" />

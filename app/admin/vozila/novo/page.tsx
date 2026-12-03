@@ -9,7 +9,7 @@ export default async function NewCar() {
   return (
     <>
       <BackLink />
-      <h1 className="display chrome mt-4 mb-8 text-[32px] leading-none lg:text-[40px]">Novo vozilo</h1>
+      <h1 className="display mt-4 mb-8 text-[26px] leading-none lg:text-[32px]">Novo vozilo</h1>
       <CarForm
         makes={makes}
         car={{

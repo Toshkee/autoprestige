@@ -64,13 +64,13 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
         <span className="truncate text-[10px] tracking-[0.2em] text-fg/60 uppercase @[340px]:text-[11px]">
           {car.make} · {car.year}
         </span>
-        <span className="mt-1 line-clamp-2 text-[15px] leading-tight font-semibold @[340px]:display @[340px]:chrome @[340px]:text-[28px] @[340px]:leading-[0.95]">
+        <span className="mt-1 line-clamp-2 text-[15px] leading-tight font-semibold @[340px]:display @[340px]:text-[24px]">
           {car.model}
         </span>
         <span className={`mt-3 flex items-center gap-2 ${car.sold ? "gap-3" : "justify-between"}`}>
           {car.sold ? (
             <>
-              <span className="wide tag-sold py-1 pr-2.5 pl-3 text-[10px] leading-none font-semibold tracking-[0.2em] uppercase @[300px]:text-[11px]">
+              <span className="tag-sold py-1 pr-2.5 pl-3 text-[10px] leading-none font-semibold tracking-[0.2em] uppercase @[300px]:text-[11px]">
                 Prodato
               </span>
               <span className="hidden truncate text-[11px] text-fg/60 tabular-nums @[250px]:inline">
@@ -79,7 +79,7 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
             </>
           ) : (
             <>
-              <span className="wide tag py-1 pr-2.5 pl-3 text-[14px] font-semibold tabular-nums @[340px]:py-1.5 @[340px]:pr-3.5 @[340px]:pl-4 @[340px]:text-[19px]">
+              <span className="tag py-1 pr-2.5 pl-3 text-[14px] font-semibold tabular-nums @[340px]:py-1.5 @[340px]:pr-3.5 @[340px]:pl-4 @[340px]:text-[19px]">
                 {fmtPrice(car.price)}
               </span>
               <span className="hidden items-center gap-3 text-xs text-fg/65 tabular-nums @[340px]:flex">

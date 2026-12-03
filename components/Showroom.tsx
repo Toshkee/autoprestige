@@ -12,7 +12,7 @@ const SECONDS = 5;
 
 /**
  * The top of the home page: the cars for sale, one at a time, moving on by themselves.
- * Phones: full-width photo you swipe, fading into the page. Computers: chrome type on the left,
+ * Phones: full-width photo you swipe, fading into the page. Computers: the name and price on the left,
  * the photo on the right melting into the black.
  */
 export function Showroom({ cars }: { cars: CardCar[] }) {
@@ -138,11 +138,11 @@ export function Showroom({ cars }: { cars: CardCar[] }) {
                           car.badge && <span className="border border-fg/40 px-2 py-[5px] text-[9px] leading-none font-semibold tracking-[0.18em] text-fg">{car.badge}</span>
                         )}
                       </Reveal>
-                      <Reveal on={current} delay={70} className="display chrome text-[clamp(30px,8.6vw,44px)] leading-[0.95] lg:mt-2 lg:text-[clamp(44px,4.4vw,72px)]">
+                      <Reveal on={current} delay={70} className="display text-[clamp(26px,7vw,36px)] lg:mt-2 lg:text-[clamp(36px,3.2vw,52px)]">
                         {car.model}
                       </Reveal>
                       <Reveal on={current} delay={140} className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-6">
-                        <span className="wide tag py-1.5 pr-3.5 pl-4 text-[20px] font-semibold tabular-nums lg:text-[28px]">{fmtPrice(car.price)}</span>
+                        <span className="tag py-1.5 pr-3.5 pl-4 text-[20px] font-semibold tabular-nums lg:text-[28px]">{fmtPrice(car.price)}</span>
                         <span className="text-xs text-fg/70 tabular-nums lg:text-sm">
                           {fmtKm(car.km)} · {car.hp} KS · {car.engine}
                         </span>

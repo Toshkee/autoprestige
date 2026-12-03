@@ -2,7 +2,7 @@ import Image from "next/image";
 import { site, waLink } from "@/lib/site";
 import { InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 
-/** Closing block: one chrome line and the ways to reach them */
+/** Closing block: one big line and the ways to reach them */
 export function Footer() {
   return (
     <footer id="kontakt" className="mt-24 scroll-mt-[var(--header)] border-t border-line bg-coal lg:mt-36">
@@ -10,7 +10,7 @@ export function Footer() {
         <div className="lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
           <div>
             <p className="eyebrow">Kontakt</p>
-            <p className="display chrome mt-4 text-[clamp(30px,8.4vw,84px)] leading-[0.95]">
+            <p className="display mt-4 text-[clamp(30px,6.4vw,60px)]">
               Tražite
               <br />
               sljedeći auto?

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Auto Prestige look: "dark chrome". Graphite night, silver chrome like the winged emblem,
- * sharp corners with one cut corner, hairline rules. No accent colour: chrome and the photos do the work.
+ * Auto Prestige look: "dark chrome". Graphite night, silver like the winged emblem,
+ * sharp corners with one cut corner, hairline rules. No accent colour: calm type and the photos do the work.
  */
 @theme {
   --color-night: #0b0b0c;
@@ -17,7 +17,7 @@
   --color-ok: #5fd08a;
   --color-wa: #25d366;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -72,15 +72,12 @@
   padding-inline: var(--gutter);
 }
 
-/* Wide, uppercase headline style */
+/* Headline style: calm, normal case, a little tighter */
 @utility display {
-  font-variation-settings: "wdth" 125;
   font-weight: 600;
-  text-transform: uppercase;
-  line-height: 0.98;
-}
-@utility wide {
-  font-variation-settings: "wdth" 115;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 /* The logo's lettering, as real text so it stays sharp (silver, like the emblem) */
 @utility logo-name {
@@ -110,13 +107,6 @@
   text-transform: uppercase;
   color: var(--color-mute);
 }
-/* Chrome text: the silver of the winged emblem */
-@utility chrome {
-  background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 44%, #8a8a8a 56%, #eeeeee 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 /* Chrome price tag with its top-left corner cut off, like a label */
 @utility tag {
   background: linear-gradient(180deg, #f6f6f4 0%, #cfcfcb 100%);
@@ -142,11 +132,6 @@
   height: 1px;
   rotate: 45deg;
   pointer-events: none;
-}
-/* Outlined numbers / words */
-@utility outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgb(255 255 255 / 0.22);
 }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -288,8 +273,7 @@ body {
     outline-offset: 3px;
     color: #ff4136;
     font-size: 12px;
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
+    font-weight: 700;
     letter-spacing: 0.3em;
     line-height: 1;
     text-transform: uppercase;

@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[80svh] max-w-[1440px] flex-col justify-center gap-6 px-gutter">
       <p className="eyebrow">404 · Nije pronađeno</p>
-      <h1 className="display text-[clamp(40px,7vw,96px)]">
+      <h1 className="display text-[clamp(32px,5vw,64px)]">
         Ova stranica
         <br />
         ne postoji

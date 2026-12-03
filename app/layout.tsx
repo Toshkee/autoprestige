@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Montserrat } from "next/font/google";
+import { Inter_Tight, Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Self-hosted by next/font (no request to Google). The width axis gives the wide headline style.
-const archivo = Archivo({
-  variable: "--font-archivo",
+// Self-hosted by next/font (no request to Google). One calm font for everything but the logo.
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
   display: "swap",
 });
 
@@ -38,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-ME" data-scroll-behavior="smooth" className={`${archivo.variable} ${logoFont.variable} antialiased`}>
+    <html lang="sr-ME" data-scroll-behavior="smooth" className={`${interTight.variable} ${logoFont.variable} antialiased`}>
       <body className="flex min-h-svh flex-col font-sans text-[15px] leading-normal">{children}</body>
     </html>
   );
