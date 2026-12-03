@@ -150,3 +150,35 @@ export const ChevronIcon = (p: P) => (
     <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
   </Svg>
 );
+/** Drive: two wheels on an axle */
+export const DriveIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="4" width="4" height="6" rx="1" />
+    <rect x="17" y="4" width="4" height="6" rx="1" />
+    <rect x="3" y="14" width="4" height="6" rx="1" />
+    <rect x="17" y="14" width="4" height="6" rx="1" />
+    <path d="M7 7h10M7 17h10M12 7v10" />
+  </Svg>
+);
+/** Colour: a drop of paint */
+export const DropIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z" />
+  </Svg>
+);
+/** Condition: a seal */
+export const SealIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="10" r="6" />
+    <path d="M9 15.2 8 21l4-2 4 2-1-5.8" />
+    <path d="m9.8 10 1.5 1.5 3-3" />
+  </Svg>
+);
+/** Filters: sliders */
+export const FilterIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+    <circle cx="16" cy="7" r="2" />
+    <circle cx="8" cy="17" r="2" />
+  </Svg>
+);

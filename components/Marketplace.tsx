@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { vozila } from "@/lib/format";
 import type { CardCar } from "@/lib/listing";
 import { waLink } from "@/lib/site";
 import { CarCard } from "./CarCard";
-import { ArrowIcon, CarIcon, CardIcon, CheckIcon, ChevronIcon, CloseIcon, SearchIcon, SortIcon } from "./icons";
+import { ArrowIcon, CarIcon, CardIcon, CloseIcon, FilterIcon, SearchIcon } from "./icons";
 
 type Sort = "rec" | "price-asc" | "price-desc" | "km" | "year";
 
@@ -17,6 +17,17 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: "km", label: "Najmanje kilometara" },
   { id: "year", label: "Najnovije godište" },
 ];
+
+type Filters = { cond: string | null; body: string | null; fuel: string | null; max: number | null };
+const NO_FILTERS: Filters = { cond: null, body: null, fuel: null, max: null };
+const PRICE_STEPS = [20000, 30000, 50000, 80000];
+const activeCount = (f: Filters) => Object.values(f).filter((v) => v !== null).length;
+// "Cijena do" leaves out cars with the price on request
+const matches = (c: CardCar, f: Filters) =>
+  (!f.cond || c.condition === f.cond) &&
+  (!f.body || c.body === f.body) &&
+  (!f.fuel || c.fuel === f.fuel) &&
+  (!f.max || (c.price !== null && c.price <= f.max));
 
 // Search ignores accents: "zuta" finds "žuta"
 const fold = (s: string) =>
@@ -30,6 +41,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
   const [make, setMake] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("rec");
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   // bumps on every change so the new results animate in (not on first load)
   const [round, setRound] = useState(0);
   const top = useRef<HTMLDivElement>(null);
@@ -40,11 +52,22 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
     return [...m].sort((a, b) => b[1] - a[1]);
   }, [cars]);
 
+  // brand + search + filters (sorting comes after)
+  const pick = useCallback(
+    (f: Filters) => {
+      const words = fold(q.trim()).split(/\s+/).filter(Boolean);
+      return cars.filter(
+        (c) =>
+          (!make || c.make === make) &&
+          matches(c, f) &&
+          words.every((w) => fold(`${c.make} ${c.model} ${c.year} ${c.engine} ${c.fuel} ${c.body}`).includes(w)),
+      );
+    },
+    [cars, make, q],
+  );
+
   const shown = useMemo(() => {
-    const words = fold(q.trim()).split(/\s+/).filter(Boolean);
-    const list = cars.filter(
-      (c) => (!make || c.make === make) && words.every((w) => fold(`${c.make} ${c.model} ${c.year} ${c.engine} ${c.fuel}`).includes(w)),
-    );
+    const list = pick(filters);
     const order = new Map(cars.map((c, i) => [c.slug, i]));
     const val = (c: CardCar) => {
       if (sort === "price-asc" || sort === "price-desc") {
@@ -56,11 +79,11 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
       return order.get(c.slug)!;
     };
     return list.sort((a, b) => val(a) - val(b) || order.get(a.slug)! - order.get(b.slug)!);
-  }, [cars, make, q, sort]);
+  }, [cars, pick, filters, sort]);
 
   const forSale = shown.filter((c) => !c.sold);
   const sold = shown.filter((c) => c.sold);
-  const plain = !make && !q.trim() && sort === "rec";
+  const plain = !make && !q.trim() && sort === "rec" && !activeCount(filters);
 
   // Filters live in the address, so "back" from a car returns to the same list
   const loaded = useRef(false);
@@ -78,6 +101,15 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
     if (m && cars.some((c) => c.make === m)) setMake(m);
     if (p.get("q")) setQ(p.get("q")!);
     if (so && SORTS.some((x) => x.id === so)) setSort(so);
+    const has = (key: "condition" | "body" | "fuel", v: string | null) => (v && cars.some((c) => c[key] === v) ? v : null);
+    const max = Number(p.get("do"));
+    const f: Filters = {
+      cond: has("condition", p.get("stanje")),
+      body: has("body", p.get("karoserija")),
+      fuel: has("fuel", p.get("gorivo")),
+      max: PRICE_STEPS.includes(max) ? max : null,
+    };
+    if (activeCount(f)) setFilters(f);
     /* eslint-enable react-hooks/set-state-in-effect */
     loaded.current = true;
   }, [cars]);
@@ -85,12 +117,16 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
   useEffect(() => {
     if (!loaded.current) return;
     const url = new URL(window.location.href);
-    for (const k of ["status", "marka", "q", "sort"]) url.searchParams.delete(k);
+    for (const k of ["status", "marka", "q", "sort", "stanje", "karoserija", "gorivo", "do"]) url.searchParams.delete(k);
     if (make) url.searchParams.set("marka", make);
     if (q.trim()) url.searchParams.set("q", q.trim());
     if (sort !== "rec") url.searchParams.set("sort", sort);
+    if (filters.cond) url.searchParams.set("stanje", filters.cond);
+    if (filters.body) url.searchParams.set("karoserija", filters.body);
+    if (filters.fuel) url.searchParams.set("gorivo", filters.fuel);
+    if (filters.max) url.searchParams.set("do", String(filters.max));
     window.history.replaceState(window.history.state, "", url);
-  }, [make, q, sort]);
+  }, [make, q, sort, filters]);
 
   const change = (fn: () => void) => {
     fn();
@@ -105,6 +141,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
       setMake(null);
       setQ("");
       setSort("rec");
+      setFilters(NO_FILTERS);
     });
 
   const fade = (i: number) =>
@@ -143,7 +180,18 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
               )}
             </label>
 
-            <SortMenu value={sort} onChange={(v) => change(() => setSort(v))} />
+            <FilterPanel
+              cars={cars}
+              sort={sort}
+              filters={filters}
+              count={(f) => pick(f).filter((c) => !c.sold).length}
+              onApply={(so, f) =>
+                change(() => {
+                  setSort(so);
+                  setFilters(f);
+                })
+              }
+            />
           </div>
 
           <div className="bleed no-scrollbar flex min-w-0 items-stretch gap-6 overflow-x-auto lg:order-1 lg:mx-0 lg:flex-1 lg:px-0" role="group" aria-label="Marke">
@@ -282,22 +330,49 @@ function Service({ id, Icon, title, text, cta, message }: { id: string; Icon: ty
 }
 
 /**
- * Sorting, in our own menu (the browser's own select menu looks out of place):
- * a sheet from the bottom on phones, a small dropdown under the button on bigger screens.
+ * Filters and sorting in one panel (our own, the browser's select menu looks out of place):
+ * a sheet from the bottom on phones, a panel under the button on bigger screens.
+ * Choices are a draft until "Prikaži", which shows how many cars it will leave.
  */
-function SortMenu({ value, onChange }: { value: Sort; onChange: (v: Sort) => void }) {
+function FilterPanel({
+  cars,
+  sort,
+  filters,
+  count,
+  onApply,
+}: {
+  cars: CardCar[];
+  sort: Sort;
+  filters: Filters;
+  count: (f: Filters) => number;
+  onApply: (sort: Sort, f: Filters) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+  const [dSort, setDSort] = useState(sort);
+  const [d, setD] = useState(filters);
   const btn = useRef<HTMLButtonElement>(null);
-  const current = SORTS.find((s) => s.id === value)!;
+  const active = activeCount(filters) + (sort === "rec" ? 0 : 1);
+
+  const options = useMemo(() => {
+    const tally = (key: "body" | "fuel" | "condition") => {
+      const m = new Map<string, number>();
+      for (const c of cars) m.set(c[key], (m.get(c[key]) ?? 0) + 1);
+      return [...m].sort((a, b) => b[1] - a[1]).map(([v]) => v);
+    };
+    return { cond: tally("condition"), body: tally("body"), fuel: tally("fuel") };
+  }, [cars]);
 
   const toggle = () => {
     const r = btn.current?.getBoundingClientRect();
     if (r) setPos({ top: r.bottom + 6, right: window.innerWidth - r.right });
+    // start from what's applied now
+    setDSort(sort);
+    setD(filters);
     setOpen((o) => !o);
   };
 
-  // Escape closes; scrolling the page closes the dropdown (it would drift away from its button)
+  // Escape closes; scrolling the page closes the desktop panel (it would drift away from its button)
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -310,57 +385,131 @@ function SortMenu({ value, onChange }: { value: Sort; onChange: (v: Sort) => voi
     };
   }, [open]);
 
+  const n = count(d);
+  const set = (patch: Partial<Filters>) => setD((x) => ({ ...x, ...patch }));
+
   return (
     <>
       <button
         ref={btn}
         type="button"
         onClick={toggle}
-        aria-haspopup="menu"
+        aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`Sortiraj: ${current.label}`}
-        className={`press flex h-11 min-w-11 flex-none items-center justify-center gap-2 border px-3 text-[12px] font-medium tracking-[0.08em] uppercase transition-colors sm:px-4 ${
-          value === "rec" ? "border-line-2 bg-coal hover:border-fg" : "border-fg bg-fg text-night"
+        aria-label={active ? `Filteri (${active})` : "Filteri"}
+        className={`press relative flex h-11 min-w-11 flex-none items-center justify-center gap-2 border px-3 text-[12px] font-medium tracking-[0.08em] uppercase transition-colors sm:px-4 ${
+          active ? "border-fg bg-fg text-night" : "border-line-2 bg-coal hover:border-fg"
         }`}
       >
-        <SortIcon width={18} height={18} />
-        <span className="hidden whitespace-nowrap sm:inline">{current.label}</span>
-        <ChevronIcon width={14} height={14} className={`hidden transition-transform duration-200 sm:block ${open ? "rotate-180" : ""}`} />
+        <FilterIcon width={18} height={18} />
+        <span className="hidden sm:inline">Filteri</span>
+        {active > 0 && (
+          <span className="absolute -top-1.5 -right-1.5 grid size-[18px] place-items-center bg-sold text-[10px] font-semibold text-white tabular-nums sm:static sm:size-auto sm:bg-transparent sm:text-[12px] sm:text-night">
+            {active}
+          </span>
+        )}
       </button>
 
       {open &&
         createPortal(
           <div className="fixed inset-0 z-[60]">
-            <button type="button" aria-label="Zatvori" onClick={() => setOpen(false)} className="absolute inset-0 animate-fade bg-black/60 sm:bg-transparent" />
+            <button type="button" aria-label="Zatvori" onClick={() => setOpen(false)} className="absolute inset-0 animate-fade bg-black/60 sm:bg-black/30" />
             <div
-              role="menu"
-              aria-label="Sortiraj"
+              role="dialog"
+              aria-label="Filteri"
               style={pos ? ({ "--top": `${pos.top}px`, "--right": `${pos.right}px` } as React.CSSProperties) : undefined}
-              className="absolute inset-x-0 bottom-0 animate-[bar-in_0.34s_cubic-bezier(0.22,1,0.36,1)_both] border-t border-line-2 bg-coal pb-[max(12px,env(safe-area-inset-bottom))] sm:inset-x-auto sm:top-[var(--top)] sm:right-[var(--right)] sm:bottom-auto sm:w-64 sm:animate-fade-up sm:border sm:pb-0 sm:shadow-[0_24px_50px_-16px_rgba(0,0,0,.9)]"
+              className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] animate-[bar-in_0.34s_cubic-bezier(0.22,1,0.36,1)_both] flex-col border-t border-line-2 bg-coal sm:inset-x-auto sm:top-[var(--top)] sm:right-[var(--right)] sm:bottom-auto sm:max-h-[calc(100dvh-var(--top)-16px)] sm:w-[400px] sm:animate-fade-up sm:border sm:shadow-[0_24px_50px_-16px_rgba(0,0,0,.9)]"
             >
-              <p className="eyebrow border-b border-line px-4 py-3.5 sm:hidden">Sortiraj</p>
-              {SORTS.map((s) => (
+              <div className="flex items-center justify-between border-b border-line py-1 pr-1 pl-4">
+                <p className="eyebrow">Filteri</p>
+                <button type="button" onClick={() => setOpen(false)} aria-label="Zatvori" className="grid size-11 place-items-center text-mute hover:text-fg">
+                  <CloseIcon width={18} height={18} />
+                </button>
+              </div>
+
+              <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-4 pb-2">
+                <Group label="Sortiraj">
+                  {SORTS.map((x) => (
+                    <Chip key={x.id} on={dSort === x.id} onClick={() => setDSort(x.id)} label={x.label} />
+                  ))}
+                </Group>
+                <Group label="Stanje">
+                  <Chip on={!d.cond} onClick={() => set({ cond: null })} label="Sve" />
+                  {options.cond.map((v) => (
+                    <Chip key={v} on={d.cond === v} onClick={() => set({ cond: d.cond === v ? null : v })} label={v} />
+                  ))}
+                </Group>
+                <Group label="Karoserija">
+                  <Chip on={!d.body} onClick={() => set({ body: null })} label="Sve" />
+                  {options.body.map((v) => (
+                    <Chip key={v} on={d.body === v} onClick={() => set({ body: d.body === v ? null : v })} label={v} />
+                  ))}
+                </Group>
+                <Group label="Gorivo">
+                  <Chip on={!d.fuel} onClick={() => set({ fuel: null })} label="Sve" />
+                  {options.fuel.map((v) => (
+                    <Chip key={v} on={d.fuel === v} onClick={() => set({ fuel: d.fuel === v ? null : v })} label={v} />
+                  ))}
+                </Group>
+                <Group label="Cijena do">
+                  <Chip on={!d.max} onClick={() => set({ max: null })} label="Bez limita" />
+                  {PRICE_STEPS.map((v) => (
+                    <Chip key={v} on={d.max === v} onClick={() => set({ max: d.max === v ? null : v })} label={`${v / 1000}.000 €`} />
+                  ))}
+                </Group>
+              </div>
+
+              <div className="grid grid-cols-[auto_1fr] gap-2 border-t border-line p-4 pb-[max(16px,env(safe-area-inset-bottom))] sm:pb-4">
                 <button
-                  key={s.id}
                   type="button"
-                  role="menuitemradio"
-                  aria-checked={s.id === value}
                   onClick={() => {
-                    onChange(s.id);
+                    setDSort("rec");
+                    setD(NO_FILTERS);
+                  }}
+                  className="btn btn-ghost h-12 px-5"
+                >
+                  Poništi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onApply(dSort, d);
                     setOpen(false);
                   }}
-                  className={`flex h-13 w-full items-center justify-between border-b border-line px-4 text-left text-[15px] transition-colors last:border-0 sm:h-11 sm:text-sm ${
-                    s.id === value ? "font-semibold text-fg" : "text-fg/70 hover:bg-steel hover:text-fg"
-                  }`}
+                  className="btn btn-primary h-12 tabular-nums"
                 >
-                  {s.label}
-                  {s.id === value && <CheckIcon width={18} height={18} />}
+                  {n ? `Prikaži ${n} ${vozila(n)}` : "Nema vozila u ponudi"}
                 </button>
-              ))}
+              </div>
             </div>
           </div>,
           document.body,
         )}
     </>
+  );
+}
+
+function Group({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="border-b border-line py-4 last:border-0">
+      <legend className="float-left mb-3 w-full text-[10px] font-semibold tracking-[0.18em] text-mute uppercase">{label}</legend>
+      <div className="clear-left flex flex-wrap gap-2">{children}</div>
+    </fieldset>
+  );
+}
+
+/** A square choice; the chosen one is filled */
+function Chip({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={`press flex h-10 items-center border px-3.5 text-[13px] transition-colors ${
+        on ? "border-fg bg-fg font-semibold text-night" : "border-line-2 text-fg/80 hover:border-fg hover:text-fg"
+      }`}
+    >
+      {label}
+    </button>
   );
 }

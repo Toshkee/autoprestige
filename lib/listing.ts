@@ -1,5 +1,5 @@
 import "server-only";
-import { type Car, allCars, forSale, getCar, sold } from "./cars";
+import { type Car, allCars, conditionOf, forSale, getCar, sold } from "./cars";
 import { type Pic, picsOf } from "./photos";
 
 /** What a card needs (sent to the browser for the search/filter list; no long texts) */
@@ -12,6 +12,8 @@ export type CardCar = {
   hp: number;
   engine: string;
   fuel: string;
+  body: string;
+  condition: "Novo" | "Polovno";
   price: number | null;
   sold: boolean;
   badge: string | null;
@@ -30,6 +32,8 @@ export const toCard = (c: Car): CardCar => {
     hp: c.hp,
     engine: c.engine,
     fuel: c.fuel,
+    body: c.body,
+    condition: conditionOf(c),
     price: c.price,
     sold: c.sold,
     badge: c.badge ?? null,
@@ -41,4 +45,4 @@ export const toCard = (c: Car): CardCar => {
 /** Cars for sale first, then sold ones (kept as a track record) */
 export const listing = () => [...forSale, ...sold].map(toCard);
 export const forSaleCards = () => forSale.map(toCard);
-export { allCars, getCar, type Car };
+export { allCars, conditionOf, getCar, type Car };

@@ -10,15 +10,18 @@ import {
   CalendarIcon,
   CardIcon,
   CarIcon,
+  DriveIcon,
+  DropIcon,
   EngineIcon,
   FuelIcon,
   GearIcon,
   PhoneIcon,
   RoadIcon,
+  SealIcon,
   WhatsAppIcon,
 } from "@/components/icons";
 import { fmtKm, fmtPrice } from "@/lib/format";
-import { allCars, forSaleCards, getCar } from "@/lib/listing";
+import { allCars, conditionOf, forSaleCards, getCar } from "@/lib/listing";
 import { picsOf } from "@/lib/photos";
 import type { ShareCarData } from "@/lib/share/types";
 import { site, waLink } from "@/lib/site";
@@ -74,14 +77,19 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
   const offer = forSaleCards().filter((c) => c.slug !== slug);
   const more = [...offer.filter((c) => c.make === car.make), ...offer.filter((c) => c.make !== car.make)].slice(0, 6);
 
+  // Only what we know about this car (no rows of dashes)
   const specs = [
     { Icon: CalendarIcon, label: "Godište", value: String(car.year) },
     { Icon: RoadIcon, label: "Kilometraža", value: fmtKm(car.km) },
     { Icon: BoltIcon, label: "Snaga", value: `${car.hp} KS` },
     { Icon: EngineIcon, label: "Motor", value: car.engine },
     { Icon: FuelIcon, label: "Gorivo", value: car.fuel },
-    { Icon: GearIcon, label: "Mjenjač", value: car.transmission ?? "—" },
-  ];
+    { Icon: GearIcon, label: "Mjenjač", value: car.transmission },
+    { Icon: DriveIcon, label: "Pogon", value: car.drive },
+    { Icon: CarIcon, label: "Karoserija", value: car.body },
+    { Icon: DropIcon, label: "Boja", value: car.color },
+    { Icon: SealIcon, label: "Stanje", value: conditionOf(car) },
+  ].filter((s): s is typeof s & { value: string } => Boolean(s.value));
 
   return (
     <div>
@@ -104,12 +112,12 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
           </div>
 
           {/* Spec sheet: hairline rules, like a printed data sheet */}
-          <dl className="mt-7 grid grid-cols-2 border-t border-fg/60 sm:grid-cols-3">
+          <dl className="mt-7 grid grid-cols-2 border-t border-fg/60">
             {specs.map(({ Icon, label, value }, i) => (
               <div
                 key={label}
-                className="flex min-w-0 animate-fade-up items-start gap-3 border-b border-line py-4 pr-3 odd:border-r odd:pl-0 even:pl-4 sm:odd:border-r-0 sm:even:pl-0 sm:[&:not(:nth-child(3n))]:border-r sm:[&:not(:nth-child(3n+1))]:pl-4"
-                style={{ animationDelay: `${60 + i * 25}ms` }}
+                className="flex min-w-0 animate-fade-up items-start gap-3 border-b border-line py-3.5 pr-3 odd:border-r even:pl-4"
+                style={{ animationDelay: `${60 + i * 20}ms` }}
               >
                 <Icon width={18} height={18} className="mt-0.5 flex-none text-dim" />
                 <div className="min-w-0">
