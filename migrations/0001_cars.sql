@@ -10,7 +10,7 @@ CREATE TABLE cars (
   engine       TEXT NOT NULL,
   fuel         TEXT NOT NULL,              -- Dizel | Benzin | Hibrid | Električni
   transmission TEXT,                       -- Automatik | Manuelni | NULL = not stated
-  body         TEXT NOT NULL,              -- Hečbek | Limuzina | Karavan | Kupe | SUV
+  body         TEXT NOT NULL,              -- Hečbek | Limuzina | Karavan | Kupe | SUV | Kombi
   drive        TEXT,                       -- Prednji | Zadnji | 4x4 | NULL
   color        TEXT,
   price        INTEGER,                    -- EUR; NULL = "Cijena na upit"

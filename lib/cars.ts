@@ -2,7 +2,7 @@
 
 export const FUELS = ["Benzin", "Dizel", "Hibrid", "Električni"] as const;
 export const TRANSMISSIONS = ["Automatik", "Manuelni"] as const;
-export const BODIES = ["Hečbek", "Limuzina", "Karavan", "Kupe", "SUV"] as const;
+export const BODIES = ["Hečbek", "Limuzina", "Karavan", "Kupe", "SUV", "Kombi"] as const;
 export const DRIVES = ["Prednji", "Zadnji", "4x4"] as const;
 export const BADGES = ["Novo", "Polovno", "Performance"] as const;
 
