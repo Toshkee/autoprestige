@@ -9,7 +9,7 @@ const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 /**
  * Catalogue card: cut top-right corner, everything on the photo (name, numbers, chrome price tag,
- * or the sold stamp). Text sizes follow the card's own width, so the same card works big (for sale)
+ * or a red "Prodato" tag in its place; sold photos stay in colour). Text sizes follow the card's own width, so the same card works big (for sale)
  * and small (sold archive). The photo grows into the car page.
  */
 export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean }) {
@@ -33,14 +33,18 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
               sizes={car.sold ? "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" : SIZES}
               loading={eager ? "eager" : undefined}
               style={blurBg(car.cover.blur)}
-              className={`object-cover ${car.sold ? "brightness-[0.75] grayscale" : ""}`}
+              className="object-cover"
             />
           </ViewTransition>
         </span>
       )}
-      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,.35)_0%,transparent_16%,transparent_56%,rgba(11,11,12,.92)_80%,#0b0b0c_100%)]" />
+      {/* sold cards are small, so their text starts higher on the photo: the shade starts higher too */}
+      <span
+        className={`absolute inset-0 ${car.sold ? "bg-[linear-gradient(180deg,rgba(11,11,12,.35)_0%,transparent_16%,transparent_44%,rgba(11,11,12,.9)_72%,#0b0b0c_100%)]" : "bg-[linear-gradient(180deg,rgba(11,11,12,.35)_0%,transparent_16%,transparent_56%,rgba(11,11,12,.92)_80%,#0b0b0c_100%)]"}`}
+      />
       {/* hairline frame that lights up on hover */}
       <span className="pointer-events-none absolute inset-0 border border-line transition-colors duration-300 group-hover:border-fg/50" />
+      <span className="cut-line bg-line transition-colors duration-300 group-hover:bg-fg/50" aria-hidden />
 
       <span className="absolute top-0 left-0 flex items-center">
         {car.badge && !car.sold && (
@@ -50,8 +54,6 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
         )}
       </span>
 
-      {car.sold && <span className="stamp text-[12px] @[300px]:text-sm">Prodato</span>}
-
       <span className="absolute inset-x-0 bottom-0 flex flex-col p-3 @[340px]:p-5">
         <span className="truncate text-[10px] tracking-[0.2em] text-fg/60 uppercase @[340px]:text-[11px]">
           {car.make} · {car.year}
@@ -59,11 +61,16 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
         <span className="mt-1 line-clamp-2 text-[15px] leading-tight font-semibold @[340px]:display @[340px]:chrome @[340px]:text-[28px] @[340px]:leading-[0.95]">
           {car.model}
         </span>
-        <span className="mt-3 flex items-center justify-between gap-2">
+        <span className={`mt-3 flex items-center gap-2 ${car.sold ? "gap-3" : "justify-between"}`}>
           {car.sold ? (
-            <span className="text-[11px] text-fg/60 tabular-nums">
-              {fmtKm(car.km)} · {car.hp} KS
-            </span>
+            <>
+              <span className="wide tag-sold py-1 pr-2.5 pl-3 text-[10px] leading-none font-semibold tracking-[0.2em] uppercase @[300px]:text-[11px]">
+                Prodato
+              </span>
+              <span className="hidden truncate text-[11px] text-fg/60 tabular-nums @[250px]:inline">
+                {fmtKm(car.km)} · {car.hp} KS
+              </span>
+            </>
           ) : (
             <>
               <span className="wide tag py-1 pr-2.5 pl-3 text-[14px] font-semibold tabular-nums @[340px]:py-1.5 @[340px]:pr-3.5 @[340px]:pl-4 @[340px]:text-[19px]">

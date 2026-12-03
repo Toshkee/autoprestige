@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-ME" className={`${archivo.variable} ${logoFont.variable} antialiased`}>
+    <html lang="sr-ME" data-scroll-behavior="smooth" className={`${archivo.variable} ${logoFont.variable} antialiased`}>
       <body className="flex min-h-svh flex-col font-sans text-[15px] leading-normal">{children}</body>
     </html>
   );

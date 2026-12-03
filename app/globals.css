@@ -123,9 +123,25 @@
   color: var(--color-night);
   clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
 }
+/* The same tag in red, for sold cars (in place of the price) */
+@utility tag-sold {
+  background: var(--color-sold);
+  color: #fff;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px);
+}
 /* The signature cut corner (top right) on cards and panels */
 @utility cut {
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+/* Hairline along a cut corner: place inside a `cut` element that has a border */
+@utility cut-line {
+  position: absolute;
+  top: 10.5px;
+  right: -4.55px;
+  width: 31.1px;
+  height: 1px;
+  rotate: 45deg;
+  pointer-events: none;
 }
 /* Outlined numbers / words */
 @utility outline-text {
@@ -143,6 +159,38 @@
   transition: transform 0.18s var(--ease-out-soft);
   &:active {
     transform: scale(0.97);
+  }
+}
+
+/* ---------- Header slides away while scrolling down; the filter bar follows it ---------- */
+.site-header,
+.follow-header {
+  transition: transform 0.35s var(--ease-out-soft);
+}
+html[data-header-hidden] .site-header {
+  transform: translateY(-100%);
+}
+html[data-header-hidden] .follow-header {
+  transform: translateY(calc(var(--header) * -1));
+}
+/* The WhatsApp button in the corner shows only while the header (with its WhatsApp) is away */
+.wa-fab {
+  opacity: 0;
+  translate: 0 24px;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.35s var(--ease-out-soft);
+}
+html[data-header-hidden] .wa-fab {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

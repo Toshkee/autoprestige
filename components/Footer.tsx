@@ -31,13 +31,20 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-xs text-mute lg:mt-20">
-          <span className="flex items-center gap-4">
-            <Image src="/img/emblem.png" alt="Auto Prestige" width={384} height={124} className="h-7 w-auto" />
+          <span className="flex items-center gap-3">
+            <Image src="/img/emblem.png" alt="" width={384} height={124} className="h-8 w-auto" />
+            <span className="h-7 w-px bg-line-2" aria-hidden />
+            <span className="flex flex-col items-start gap-[5px]">
+              <span className="logo-name text-[16px]">Auto Prestige</span>
+              <span className="logo-tag text-[7.2px] tracking-[0.26em]">Vožnja bez ograničenja</span>
+            </span>
+          </span>
+          <span className="flex flex-col gap-1 sm:items-end">
             <span className="flex items-center gap-1.5">
               <PinIcon width={14} height={14} /> {site.city}, Crna Gora
             </span>
+            <span>© {new Date().getFullYear()} Auto Prestige</span>
           </span>
-          <span>© {new Date().getFullYear()} Auto Prestige</span>
         </div>
       </div>
     </footer>

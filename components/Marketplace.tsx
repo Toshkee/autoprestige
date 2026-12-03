@@ -111,9 +111,9 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
     round ? { className: i < 6 ? "animate-fade-up" : undefined, style: { animationDelay: `${Math.min(i, 5) * 40}ms` } } : {};
 
   return (
-    <section id="ponuda" className="scroll-mt-[var(--header)] pt-14 lg:pt-24">
+    <section id="ponuda" className="scroll-mt-[var(--header)]">
       {/* ---------- Toolbar: pinned under the header ---------- */}
-      <div ref={top} className="sticky top-[var(--header)] z-20 scroll-mt-[var(--header)] border-y border-line bg-night">
+      <div ref={top} className="follow-header sticky top-[var(--header)] z-20 scroll-mt-[var(--header)] border-b border-line bg-night">
         <div className="mx-auto flex max-w-[1440px] flex-col px-gutter lg:flex-row lg:items-center lg:gap-6">
           <div className="flex gap-2 pt-3 lg:order-2 lg:w-[460px] lg:flex-none lg:py-3">
             <label className="relative flex min-w-0 flex-1 items-center">
@@ -172,7 +172,8 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
             ))}
           </div>
         ) : (
-          <div className="cut grid justify-items-start gap-3 border border-line bg-coal p-6 lg:p-10">
+          <div className="cut relative grid justify-items-start gap-3 border border-line bg-coal p-6 lg:p-10">
+            <span className="cut-line bg-line" aria-hidden />
             <p className="display chrome text-[26px]">Nema ga u ponudi?</p>
             <p className="text-mute">Pišite nam šta tražite — dovezemo ga po želji.</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -269,6 +270,7 @@ function Service({ id, Icon, title, text, cta, message }: { id: string; Icon: ty
       rel="noopener"
       className="cut reveal group relative flex min-h-[220px] scroll-mt-[calc(var(--header)+120px)] flex-col overflow-hidden border border-line bg-coal p-6 transition-colors hover:bg-steel lg:min-h-[300px] lg:p-10"
     >
+      <span className="cut-line bg-line" aria-hidden />
       <Icon width={30} height={30} className="text-fg/70" />
       <span className="display chrome mt-6 text-[clamp(30px,7vw,56px)] leading-[0.95]">{title}</span>
       <span className="mt-3 max-w-[340px] text-[15px] leading-relaxed text-fg/70">{text}</span>
