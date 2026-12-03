@@ -402,7 +402,7 @@ function FilterPanel({
         <FilterIcon width={18} height={18} />
         <span className="hidden sm:inline">Filteri</span>
         {active > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 grid size-[18px] place-items-center bg-sold text-[10px] font-semibold text-white tabular-nums sm:static sm:size-auto sm:bg-transparent sm:text-[12px] sm:text-night">
+          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-night px-1.5 text-[11px] leading-none font-semibold tracking-normal text-fg tabular-nums">
             {active}
           </span>
         )}

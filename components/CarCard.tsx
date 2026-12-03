@@ -78,12 +78,12 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
             </>
           ) : (
             <>
-              <span className="tag px-3 py-[7px] text-[14px] font-semibold tabular-nums @[340px]:px-4 @[340px]:py-[10.5px] @[340px]:text-[19px]">
+              <span className="tag flex-none px-3 py-[7px] text-[14px] whitespace-nowrap font-semibold tabular-nums @[340px]:px-4 @[340px]:py-[10.5px] @[340px]:text-[19px]">
                 {fmtPrice(car.price)}
               </span>
-              <span className="hidden items-center gap-3 text-xs text-fg/65 tabular-nums @[340px]:flex">
+              <span className="hidden min-w-0 items-center gap-3 text-xs whitespace-nowrap text-fg/65 tabular-nums @[340px]:flex">
                 {fmtKm(car.km)} · {car.hp} KS
-                <span className="flex items-center gap-1">
+                <span className="hidden items-center gap-1 @[380px]:flex">
                   <PhotosIcon width={13} height={13} /> {car.photos}
                 </span>
                 <ArrowIcon width={18} height={18} className="text-fg transition-transform duration-300 group-hover:translate-x-1" />

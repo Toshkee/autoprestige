@@ -1,4 +1,4 @@
-// Cars posted on Instagram (@autoprestige.me) from 27 Sep to 30 Nov 2026, taken from the captions.
+// Cars posted on Instagram (@autoprestige.me) from 27 Sep to 30 Nov 2026, and the pinned ones still for sale, taken from the captions.
 // Gearbox is filled in only where the version has no manual; colour and body read from the photos.
 // `post` is the Instagram post code (instagram.com/p/<post>/); its photos keep the post's order.
 
@@ -122,5 +122,12 @@ export const importCars: ImportCar[] = [
     make: "Bentley", model: "Flying Spur", year: 2010, km: 74000, hp: 558, engine: "6.0 Bi-Turbo", fuel: "Benzin",
     transmission: "Automatik", body: "Limuzina", drive: "4x4", color: "Bijela", price: 38000, sold: false, badge: "Polovno",
     description: "Bentley Flying Spur — 6.0 Bi-Turbo sa 558 KS, pogon 4x4, 74.000 km.",
+  },
+  {
+    // Older, but pinned on the profile: still for sale
+    post: "DZqF0TojO_U", posted: "2026-06-16 12:00:00", slug: "audi-sq8-competition-2023",
+    make: "Audi", model: "SQ8 Competition", year: 2023, km: 22000, hp: 507, engine: "4.0 TFSI", fuel: "Benzin",
+    transmission: "Automatik", body: "SUV", drive: "4x4", color: "Crna", price: 128000, sold: false, badge: "Performance",
+    description: "Audi SQ8 Competition Facelift (12/2023) — 4.0 TFSI V8 sa 507 KS, pogon 4x4, 22.000 km. Mogućnost kupovine putem lizinga.",
   },
 ];
