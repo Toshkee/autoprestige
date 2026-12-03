@@ -130,4 +130,11 @@ export const importCars: ImportCar[] = [
     transmission: "Automatik", body: "SUV", drive: "4x4", color: "Crna", price: 128000, sold: false, badge: "Performance",
     description: "Audi SQ8 Competition Facelift (12/2023) — 4.0 TFSI V8 sa 507 KS, pogon 4x4, 22.000 km. Mogućnost kupovine putem lizinga.",
   },
+  {
+    // Pinned on the profile, sold
+    post: "DY5AdK9DEl4", posted: "2026-05-28 12:00:00", slug: "audi-a6-s-line-quattro-2026",
+    make: "Audi", model: "A6 S-Line Quattro", year: 2026, km: 500, hp: 204, engine: "2.0 TDI", fuel: "Dizel",
+    transmission: "Automatik", body: "Limuzina", drive: "4x4", color: "Crna", price: null, sold: true, badge: "Polovno",
+    description: "Audi A6 S-Line Quattro limuzina (2026) — 2.0 TDI sa 204 KS, pogon 4x4, 500 km.",
+  },
 ];
