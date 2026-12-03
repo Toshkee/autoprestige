@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   description:
     "Auto Prestige Podgorica — uvoz i prodaja premium automobila po želji kupca. Mogućnost kupovine preko lizinga.",
-  // Icons: app/favicon.ico, app/icon.png and app/apple-icon.png (the silver "P" badge)
+  // Icons: app/favicon.ico, app/icon.png and app/apple-icon.png (the winged emblem on black)
   openGraph: { ...siteOg, images: [shareImage] },
   twitter: { card: "summary_large_image" },
   ...(isLive(base) ? {} : { robots: { index: false, follow: false } }),
