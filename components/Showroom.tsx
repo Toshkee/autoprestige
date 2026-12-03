@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { blurBg, fmtKm, fmtPrice } from "@/lib/format";
 import type { CardCar } from "@/lib/listing";
+import { ComingLabel } from "./ComingLabel";
 import { ArrowIcon, ArrowLeftIcon } from "./icons";
 
 const SECONDS = 5;
@@ -131,7 +132,11 @@ export function Showroom({ cars }: { cars: CardCar[] }) {
                     <span className="relative flex w-full min-w-0 flex-col gap-1 lg:w-[56%]">
                       <Reveal on={current} delay={0} className="flex items-center gap-2.5 text-[11px] tracking-[0.22em] text-fg/70 uppercase lg:text-xs">
                         {car.make} · {car.year}
-                        {car.badge && <span className="border border-fg/40 px-2 py-[5px] text-[9px] leading-none font-semibold tracking-[0.18em] text-fg">{car.badge}</span>}
+                        {car.coming ? (
+                          <ComingLabel className="px-2 py-[5px] text-[9px]" />
+                        ) : (
+                          car.badge && <span className="border border-fg/40 px-2 py-[5px] text-[9px] leading-none font-semibold tracking-[0.18em] text-fg">{car.badge}</span>
+                        )}
                       </Reveal>
                       <Reveal on={current} delay={70} className="display chrome text-[clamp(30px,8.6vw,44px)] leading-[0.95] lg:mt-2 lg:text-[clamp(44px,4.4vw,72px)]">
                         {car.model}

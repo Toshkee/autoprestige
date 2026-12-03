@@ -16,6 +16,7 @@ export type CardCar = {
   condition: "Novo" | "Polovno";
   price: number | null;
   sold: boolean;
+  coming: boolean;
   badge: string | null;
   cover: Pic | null;
   photos: number;
@@ -34,6 +35,7 @@ export const toCard = (c: Car): CardCar => ({
   condition: conditionOf(c),
   price: c.price,
   sold: c.sold,
+  coming: c.coming,
   badge: c.badge,
   cover: c.pics[0] ?? null,
   photos: c.pics.length,

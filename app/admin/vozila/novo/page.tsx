@@ -14,7 +14,7 @@ export default async function NewCar() {
         makes={makes}
         car={{
           slug: null, make: "", model: "", year: null, km: null, hp: null, engine: "", fuel: "", transmission: null, body: "",
-          drive: null, color: null, price: null, sold: false, badge: null, description: null, photos: [],
+          drive: null, color: null, price: null, sold: false, coming: false, badge: null, description: null, photos: [],
         }}
       />
     </>

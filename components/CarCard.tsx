@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { blurBg, fmtKm, fmtPrice } from "@/lib/format";
 import type { CardCar } from "@/lib/listing";
+import { ComingLabel } from "./ComingLabel";
 import { ArrowIcon, PhotosIcon } from "./icons";
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
@@ -16,7 +17,7 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
   return (
     <Link
       href={`/vozila/${car.slug}`}
-      aria-label={`${car.make} ${car.model}, ${car.year}, ${car.sold ? "prodato" : fmtPrice(car.price)}`}
+      aria-label={`${car.make} ${car.model}, ${car.year}, ${car.sold ? "prodato" : `${car.coming ? "u dolasku, " : ""}${fmtPrice(car.price)}`}`}
       className="cut reveal group @container relative block aspect-[4/5] min-w-0 overflow-hidden bg-coal transition-transform duration-300 active:scale-[0.98]"
     >
       {/* Kept light on purpose: no zoom or second photo on hover, so scrolling past
@@ -47,10 +48,15 @@ export function CarCard({ car, eager = false }: { car: CardCar; eager?: boolean 
       <span className="cut-line bg-line transition-colors duration-300 group-hover:bg-fg/50" aria-hidden />
 
       <span className="absolute top-0 left-0 flex items-center">
-        {car.badge && !car.sold && (
+        {car.coming ? (
+          <ComingLabel className="m-2.5 px-2 py-[5px] text-[9px]" />
+        ) : (
+          car.badge &&
+          !car.sold && (
           <span className={`border border-fg/40 bg-night/50 px-2 py-[5px] text-[9px] leading-none font-semibold tracking-[0.18em] uppercase m-2.5`}>
             {car.badge}
           </span>
+          )
         )}
       </span>
 

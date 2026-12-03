@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { CloseIcon, SearchIcon } from "@/components/icons";
 import { fmtPrice } from "@/lib/format";
-import { markSold } from "./actions";
+import { changeStatus } from "./actions";
 
 export type AdminRow = {
   slug: string;
@@ -13,6 +13,7 @@ export type AdminRow = {
   year: number;
   price: number | null;
   sold: boolean;
+  coming: boolean;
   cover: string | null;
   photos: number;
 };
@@ -26,7 +27,8 @@ export function AdminCarList({ cars }: { cars: AdminRow[] }) {
     const words = fold(q.trim()).split(/\s+/).filter(Boolean);
     return cars.filter((c) => words.every((w) => fold(`${c.name} ${c.year}`).includes(w)));
   }, [cars, q]);
-  const forSale = shown.filter((c) => !c.sold);
+  const forSale = shown.filter((c) => !c.sold && !c.coming);
+  const coming = shown.filter((c) => c.coming);
   const sold = shown.filter((c) => c.sold);
 
   return (
@@ -50,6 +52,7 @@ export function AdminCarList({ cars }: { cars: AdminRow[] }) {
       </label>
 
       <Group title="U ponudi" cars={forSale} />
+      <Group title="U dolasku" cars={coming} />
       <Group title="Prodato" cars={sold} />
       {!shown.length && <p className="mt-8 text-mute">Nema vozila za „{q}“.</p>}
     </>
@@ -75,10 +78,12 @@ function Group({ title, cars }: { title: string; cars: AdminRow[] }) {
 function Row({ car }: { car: AdminRow }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  // Sold -> back on sale; coming -> arrived (on sale); on sale -> sold
+  const next = car.sold || car.coming ? "sale" : "sold";
   const toggle = () =>
     start(async () => {
       setError(null);
-      const res = await markSold(car.slug, !car.sold);
+      const res = await changeStatus(car.slug, next);
       if (res.error) setError(res.error);
     });
 
@@ -101,10 +106,10 @@ function Row({ car }: { car: AdminRow }) {
         onClick={toggle}
         disabled={pending}
         className={`h-11 w-[92px] flex-none border px-2 text-[10px] leading-tight font-semibold tracking-[0.12em] uppercase transition-colors ${
-          car.sold ? "border-line-2 text-fg/80 hover:border-fg" : "border-sold/60 text-[#ff6b66] hover:bg-sold hover:text-white"
+          next === "sale" ? "border-line-2 text-fg/80 hover:border-fg" : "border-sold/60 text-[#ff6b66] hover:bg-sold hover:text-white"
         }`}
       >
-        {car.sold ? "Vrati u ponudu" : "Označi prodato"}
+        {car.sold ? "Vrati u ponudu" : car.coming ? "Stiglo" : "Označi prodato"}
       </button>
     </li>
   );

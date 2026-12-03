@@ -4,7 +4,7 @@ export const FUELS = ["Benzin", "Dizel", "Hibrid", "Električni"] as const;
 export const TRANSMISSIONS = ["Automatik", "Manuelni"] as const;
 export const BODIES = ["Hečbek", "Limuzina", "Karavan", "Kupe", "SUV"] as const;
 export const DRIVES = ["Prednji", "Zadnji", "4x4"] as const;
-export const BADGES = ["Novo", "Polovno", "Performance", "U dolasku"] as const;
+export const BADGES = ["Novo", "Polovno", "Performance"] as const;
 
 export type Fuel = (typeof FUELS)[number];
 export type Transmission = (typeof TRANSMISSIONS)[number];
@@ -31,6 +31,8 @@ export type Car = {
   /** EUR; null = "Cijena na upit" */
   price: number | null;
   sold: boolean;
+  /** On its way to the showroom: listed with a "U dolasku" label (never also sold) */
+  coming: boolean;
   badge: Badge | null;
   description: string | null;
   pics: Pic[];

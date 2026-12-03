@@ -12,7 +12,7 @@ import { type Car, photoSrc } from "./cars";
  * React's `cache()` lets every component in one request share a single query.
  */
 
-type CarRow = Omit<Car, "sold" | "pics"> & { sold: number };
+type CarRow = Omit<Car, "sold" | "coming" | "pics"> & { sold: number; coming: number };
 type PhotoRow = { car_slug: string; key: string; w: number; h: number; blur: string | null };
 
 export const getCars = cache(async (): Promise<Car[]> => {
@@ -20,7 +20,7 @@ export const getCars = cache(async (): Promise<Car[]> => {
   const { env } = await getCloudflareContext({ async: true });
   const [cars, photos] = await env.DB.batch([
     env.DB.prepare(
-      `SELECT slug, make, model, year, km, hp, engine, fuel, transmission, body, drive, color, price, sold, badge, description
+      `SELECT slug, make, model, year, km, hp, engine, fuel, transmission, body, drive, color, price, sold, coming, badge, description
        FROM cars ORDER BY listed DESC`,
     ),
     env.DB.prepare("SELECT car_slug, key, w, h, blur FROM photos ORDER BY car_slug, position"),
@@ -32,7 +32,12 @@ export const getCars = cache(async (): Promise<Car[]> => {
     list.push({ src: photoSrc(p.key), w: p.w, h: p.h, blur: p.blur ?? "" });
     bySlug.set(p.car_slug, list);
   }
-  return (cars.results as CarRow[]).map((r) => ({ ...r, sold: r.sold === 1, pics: bySlug.get(r.slug) ?? [] }));
+  return (cars.results as CarRow[]).map((r) => ({
+    ...r,
+    sold: r.sold === 1,
+    coming: r.coming === 1 && r.sold !== 1,
+    pics: bySlug.get(r.slug) ?? [],
+  }));
 });
 
 export const getCar = async (slug: string) => (await getCars()).find((c) => c.slug === slug);

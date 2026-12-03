@@ -11,6 +11,7 @@ export type ShareCarData = {
   transmission: string | null;
   price: number | null;
   sold: boolean;
+  coming: boolean;
   description: string | null;
   /** Photo addresses (the 1280px copies), cover first */
   photos: string[];

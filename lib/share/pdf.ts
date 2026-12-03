@@ -79,7 +79,7 @@ export async function carPdf({ car, url, photos }: { car: ShareCarData; url: str
   write(place, W - M - widthOf(place, regular, 8.5), 56, 8.5, regular, rgb(0.6, 0.6, 0.62));
 
   // ---------- Title ----------
-  const kicker = `${car.make} · ${car.year}`.toUpperCase();
+  const kicker = `${car.make} · ${car.year}${car.coming && !car.sold ? " · U dolasku" : ""}`.toUpperCase();
   write(kicker, M, 118, 9, regular, mute, 1.6);
   write(fit(car.model.toUpperCase(), wide, 28, W - 2 * M), M, 152, 28, wide, ink);
 

@@ -81,7 +81,7 @@ function ShareSheet({ car, prep, onClose }: { car: ShareCarData; prep: ReturnTyp
     const carUrl = `${origin}/vozila/${car.slug}`;
     const text = [
       `${name} · ${car.year} · ${fmtKm(car.km)} · ${car.hp} KS`,
-      car.sold ? "Prodato" : fmtPrice(car.price),
+      car.sold ? "Prodato" : `${fmtPrice(car.price)}${car.coming ? " · U dolasku" : ""}`,
       picked.link ? carUrl : "",
       picked.invite ? `Pogledajte cijelu ponudu Auto Prestige, Podgorica: ${origin}` : "",
     ]

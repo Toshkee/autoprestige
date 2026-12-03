@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CarCard } from "@/components/CarCard";
+import { ComingLabel } from "@/components/ComingLabel";
 import { Gallery } from "@/components/Gallery";
 import { ShareCar } from "@/components/ShareCar";
 import {
@@ -58,6 +59,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
     transmission: car.transmission ?? null,
     price: car.price,
     sold: car.sold,
+    coming: car.coming,
     description: car.description ?? null,
     photos: pics.map((p) => p.src.replace(/\.(webp|jpg)$/, "-1280.$1")),
   };
@@ -65,7 +67,9 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
   const url = `${site.url}/vozila/${slug}`;
   const message = car.sold
     ? `Zdravo, tražim auto sličan ovom: ${name} (${car.year}). ${url}`
-    : `Zdravo, zanima me ${name} (${car.year}). ${url}`;
+    : car.coming
+      ? `Zdravo, zanima me ${name} (${car.year}) koji je u dolasku. ${url}`
+      : `Zdravo, zanima me ${name} (${car.year}). ${url}`;
   const price = car.sold ? "Prodato" : fmtPrice(car.price);
 
   // Same brand first, then the rest of the offer
@@ -95,6 +99,8 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
           <p className="flex flex-wrap items-center gap-2.5 text-[11px] tracking-[0.2em] text-mute uppercase">
             {car.sold ? (
               <span className="bg-sold px-2.5 py-1.5 text-[10px] font-semibold text-white">Prodato</span>
+            ) : car.coming ? (
+              <ComingLabel className="px-2.5 py-1.5 text-[10px]" />
             ) : (
               car.badge && <span className="border border-fg/40 px-2.5 py-1.5 text-[10px] font-semibold text-fg">{car.badge}</span>
             )}

@@ -13,6 +13,7 @@ export default async function AdminHome(props: PageProps<"/admin">) {
     year: c.year,
     price: c.price,
     sold: c.sold,
+    coming: c.coming,
     cover: c.pics[0]?.src ?? null,
     photos: c.pics.length,
   }));

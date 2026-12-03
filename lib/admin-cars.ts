@@ -21,6 +21,7 @@ export type CarFields = {
   color: string | null;
   price: number | null;
   sold: boolean;
+  coming: boolean;
   badge: string | null;
   description: string | null;
 };
@@ -110,7 +111,9 @@ export function parseCarForm(form: FormData): { data: CarFields; photos: PhotoIn
     drive: choice("drive", DRIVES, true),
     color: text("color", 30, false) || null,
     price: number("price", 1, 100_000_000, true),
+    // For sale (anything unexpected counts as this), coming or sold
     sold: form.get("status") === "sold",
+    coming: form.get("status") === "coming",
     badge: choice("badge", BADGES, true),
     description: description || null,
   };
@@ -200,7 +203,7 @@ function photoRows(env: CloudflareEnv, slug: string, photos: PhotoInput[]) {
 
 const carValues = (c: CarFields) =>
   [c.make, c.model, c.year, c.km, c.hp, c.engine, c.fuel, c.transmission, c.body, c.drive, c.color, c.price,
-    c.sold ? 1 : 0, c.badge, c.description] as const;
+    c.sold ? 1 : 0, c.coming ? 1 : 0, c.badge, c.description] as const;
 
 export type WriteResult = { ok: true; slug: string } | { ok: false; error: string };
 
@@ -216,7 +219,7 @@ export async function updateCar(slug: string, c: CarFields, photos: PhotoInput[]
   const [res] = await env.DB.batch([
     env.DB.prepare(
       `UPDATE cars SET make = ?, model = ?, year = ?, km = ?, hp = ?, engine = ?, fuel = ?, transmission = ?, body = ?,
-         drive = ?, color = ?, price = ?, sold = ?, badge = ?, description = ?, updated_at = datetime('now')
+         drive = ?, color = ?, price = ?, sold = ?, coming = ?, badge = ?, description = ?, updated_at = datetime('now')
        WHERE slug = ?`,
     ).bind(...carValues(c), slug),
     ...photoRows(env, slug, photos),
@@ -256,19 +259,23 @@ export async function createCar(c: CarFields, photos: PhotoInput[]): Promise<Wri
   const slug = await newSlug(c);
   await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO cars (make, model, year, km, hp, engine, fuel, transmission, body, drive, color, price, sold, badge,
-         description, slug, listed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`,
+      `INSERT INTO cars (make, model, year, km, hp, engine, fuel, transmission, body, drive, color, price, sold, coming,
+         badge, description, slug, listed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`,
     ).bind(...carValues(c), slug),
     ...photoRows(env, slug, photos),
   ]);
   return { ok: true, slug };
 }
 
-/** One tap in the list: sold / back on sale */
-export async function setSold(slug: string, sold: boolean): Promise<boolean> {
-  if (!SLUG.test(slug)) return false;
+export type Status = "sale" | "coming" | "sold";
+
+/** One tap in the list: sold, arrived (coming -> for sale), back on sale */
+export async function setStatus(slug: string, status: Status): Promise<boolean> {
+  if (!SLUG.test(slug) || !["sale", "coming", "sold"].includes(status)) return false;
   const env = await cf();
-  const res = await env.DB.prepare("UPDATE cars SET sold = ?, updated_at = datetime('now') WHERE slug = ?").bind(sold ? 1 : 0, slug).run();
+  const res = await env.DB.prepare("UPDATE cars SET sold = ?, coming = ?, updated_at = datetime('now') WHERE slug = ?")
+    .bind(status === "sold" ? 1 : 0, status === "coming" ? 1 : 0, slug)
+    .run();
   return res.meta.changes === 1;
 }
 

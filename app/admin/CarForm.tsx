@@ -22,6 +22,7 @@ export type FormCar = {
   color: string | null;
   price: number | null;
   sold: boolean;
+  coming: boolean;
   badge: string | null;
   description: string | null;
   photos: SavedPhoto[];
@@ -76,7 +77,13 @@ export function CarForm({ car, makes, added }: { car: FormCar; makes: string[]; 
         </p>
       )}
 
-      <Choice name="status" label="Status" value={car.sold ? "sold" : "sale"} options={[["sale", "U ponudi"], ["sold", "Prodato"]]} big />
+      <Choice
+        name="status"
+        label="Status"
+        value={car.sold ? "sold" : car.coming ? "coming" : "sale"}
+        options={[["sale", "U ponudi"], ["coming", "U dolasku"], ["sold", "Prodato"]]}
+        big
+      />
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-5">
         <Field name="make" label="Marka" value={car.make} error={e.make} list="makes" />
@@ -217,13 +224,13 @@ function Choice({
       <legend className="mb-2">
         <Label>{label}</Label>
       </legend>
-      <div className={big ? "grid grid-cols-2" : "flex flex-wrap gap-2"}>
+      <div className={big ? "grid grid-cols-3" : "flex flex-wrap gap-2"}>
         {options.map(([v, text]) => (
           <label key={v || "none"} className="cursor-pointer">
             <input type="radio" name={name} value={v} defaultChecked={value === v} className="peer sr-only" />
             <span
               className={`flex items-center justify-center border border-line-2 text-fg/80 transition-colors peer-checked:border-fg peer-checked:bg-fg peer-checked:font-semibold peer-checked:text-night peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg ${
-                big ? "h-12 text-[12px] tracking-[0.14em] uppercase" : "h-10 px-3.5 text-[13px]"
+                big ? "h-12 px-1 text-[11px] tracking-[0.12em] uppercase sm:text-[12px]" : "h-10 px-3.5 text-[13px]"
               }`}
             >
               {text}

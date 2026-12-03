@@ -8,7 +8,8 @@ import {
   deleteCar,
   discardPhotos,
   parseCarForm,
-  setSold,
+  type Status,
+  setStatus,
   storePhoto,
   updateCar,
 } from "@/lib/admin-cars";
@@ -78,10 +79,10 @@ export async function addCar(_prev: SaveState, form: FormData): Promise<SaveStat
   redirect(`/admin/vozila/${slug}?dodato=1`);
 }
 
-export async function markSold(slug: string, sold: boolean): Promise<{ error?: string }> {
+export async function changeStatus(slug: string, status: Status): Promise<{ error?: string }> {
   await requireAdmin();
   try {
-    if (!(await setSold(slug, sold))) return { error: "Ovo vozilo više ne postoji." };
+    if (!(await setStatus(slug, status))) return { error: "Ovo vozilo više ne postoji." };
   } catch {
     return { error: SAVE_FAILED };
   }
