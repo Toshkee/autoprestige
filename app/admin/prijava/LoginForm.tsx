@@ -21,7 +21,7 @@ export function LoginForm() {
             autoFocus
             required
             aria-invalid={Boolean(state.error)}
-            className="h-13 w-full rounded-none border border-line-2 bg-coal pr-20 pl-4 text-base outline-none transition-colors focus:border-fg aria-invalid:border-sold"
+            className="h-13 w-full rounded-ui border border-line-2 bg-coal pr-20 pl-4 text-base outline-none transition-colors focus:border-fg aria-invalid:border-sold"
           />
           <button
             type="button"

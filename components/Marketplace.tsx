@@ -166,7 +166,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
                 onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
                 placeholder="Marka, model, godište…"
                 autoComplete="off"
-                className="h-11 w-full min-w-0 appearance-none rounded-none border border-line-2 bg-coal pr-10 pl-11 text-base outline-none transition-colors placeholder:text-dim focus:border-fg [&::-webkit-search-cancel-button]:hidden"
+                className="h-11 w-full min-w-0 appearance-none rounded-ui border border-line-2 bg-coal pr-10 pl-11 text-base outline-none transition-colors placeholder:text-dim focus:border-fg [&::-webkit-search-cancel-button]:hidden"
               />
               {q && (
                 <button
@@ -220,8 +220,7 @@ export function Marketplace({ cars }: { cars: CardCar[] }) {
             ))}
           </div>
         ) : (
-          <div className="cut relative grid justify-items-start gap-3 border border-line bg-coal p-6 lg:p-10">
-            <span className="cut-line bg-line" aria-hidden />
+          <div className="relative grid justify-items-start gap-3 rounded-card border border-line bg-coal p-6 lg:p-10">
             <p className="display text-[22px]">Nema ga u ponudi?</p>
             <p className="text-mute">Pišite nam šta tražite — dovezemo ga po želji.</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -308,7 +307,7 @@ function Tab({ on, onClick, label, n }: { on: boolean; onClick: () => void; labe
   );
 }
 
-/** Import / leasing: cut-corner panel */
+/** Import / leasing: rounded panel */
 function Service({ id, Icon, title, text, cta, message }: { id: string; Icon: typeof CarIcon; title: string; text: string; cta: string; message: string }) {
   return (
     <a
@@ -316,9 +315,8 @@ function Service({ id, Icon, title, text, cta, message }: { id: string; Icon: ty
       href={waLink(message)}
       target="_blank"
       rel="noopener"
-      className="cut reveal group relative flex min-h-[220px] scroll-mt-[calc(var(--header)+120px)] flex-col overflow-hidden border border-line bg-coal p-6 transition-colors hover:bg-steel lg:min-h-[300px] lg:p-10"
+      className="reveal group relative flex min-h-[220px] rounded-card scroll-mt-[calc(var(--header)+120px)] flex-col overflow-hidden border border-line bg-coal p-6 transition-colors hover:bg-steel lg:min-h-[300px] lg:p-10"
     >
-      <span className="cut-line bg-line" aria-hidden />
       <Icon width={30} height={30} className="text-fg/70" />
       <span className="display mt-6 text-[clamp(24px,5vw,36px)]">{title}</span>
       <span className="mt-3 max-w-[340px] text-[15px] leading-relaxed text-fg/70">{text}</span>
@@ -397,7 +395,7 @@ function FilterPanel({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={active ? `Filteri (${active})` : "Filteri"}
-        className={`press relative flex h-11 min-w-11 flex-none items-center justify-center gap-2 border px-3 text-[12px] font-medium tracking-[0.08em] uppercase transition-colors sm:px-4 ${
+        className={`press relative flex h-11 min-w-11 flex-none items-center justify-center gap-2 rounded-ui border px-3 text-[12px] font-medium tracking-[0.08em] uppercase transition-colors sm:px-4 ${
           active ? "border-fg bg-fg text-night" : "border-line-2 bg-coal hover:border-fg"
         }`}
       >
@@ -418,7 +416,7 @@ function FilterPanel({
               role="dialog"
               aria-label="Filteri"
               style={pos ? ({ "--top": `${pos.top}px`, "--right": `${pos.right}px` } as React.CSSProperties) : undefined}
-              className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] animate-[bar-in_0.34s_cubic-bezier(0.22,1,0.36,1)_both] flex-col border-t border-line-2 bg-coal sm:inset-x-auto sm:top-[var(--top)] sm:right-[var(--right)] sm:bottom-auto sm:max-h-[calc(100dvh-var(--top)-16px)] sm:w-[400px] sm:animate-fade-up sm:border sm:shadow-[0_24px_50px_-16px_rgba(0,0,0,.9)]"
+              className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] animate-[bar-in_0.34s_cubic-bezier(0.22,1,0.36,1)_both] flex-col overflow-hidden rounded-t-card border-t border-line-2 bg-coal sm:inset-x-auto sm:rounded-card sm:top-[var(--top)] sm:right-[var(--right)] sm:bottom-auto sm:max-h-[calc(100dvh-var(--top)-16px)] sm:w-[400px] sm:animate-fade-up sm:border sm:shadow-[0_24px_50px_-16px_rgba(0,0,0,.9)]"
             >
               <div className="flex items-center justify-between border-b border-line py-1 pr-1 pl-4">
                 <p className="eyebrow">Filteri</p>
@@ -505,7 +503,7 @@ function Chip({ on, onClick, label }: { on: boolean; onClick: () => void; label:
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`press flex h-10 items-center border px-3.5 text-[13px] transition-colors ${
+      className={`press flex h-10 items-center rounded-full border px-4 text-[13px] transition-colors ${
         on ? "border-fg bg-fg font-semibold text-night" : "border-line-2 text-fg/80 hover:border-fg hover:text-fg"
       }`}
     >

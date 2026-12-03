@@ -62,7 +62,7 @@ export function Header() {
           <a
             href={site.phoneHref}
             aria-label={`Pozovite ${site.phone}`}
-            className="press flex size-10 items-center justify-center gap-2 border border-line-2 transition-colors hover:border-fg md:h-11 md:w-auto md:px-4"
+            className="press flex size-10 items-center justify-center gap-2 rounded-ui border border-line-2 transition-colors hover:border-fg md:h-11 md:w-auto md:px-4"
           >
             <PhoneIcon width={17} height={17} />
             <span className="hidden text-[13px] font-medium tabular-nums md:inline">{site.phone}</span>
@@ -72,7 +72,7 @@ export function Header() {
             target="_blank"
             rel="noopener"
             aria-label="WhatsApp"
-            className="press flex size-10 items-center justify-center gap-2 bg-wa text-[#04170b] transition-colors hover:bg-[#36e077] md:h-11 md:w-auto md:px-4"
+            className="press flex size-10 items-center justify-center gap-2 rounded-ui bg-wa text-[#04170b] transition-colors hover:bg-[#36e077] md:h-11 md:w-auto md:px-4"
           >
             <WhatsAppIcon width={18} height={18} />
             <span className="hidden text-[11px] font-semibold tracking-[0.14em] uppercase md:inline">WhatsApp</span>

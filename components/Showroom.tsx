@@ -133,20 +133,20 @@ export function Showroom({ cars }: { cars: CardCar[] }) {
                       <Reveal on={current} delay={0} className="flex items-center gap-2.5 text-[11px] tracking-[0.22em] text-fg/70 uppercase lg:text-xs">
                         {car.make} · {car.year}
                         {car.coming ? (
-                          <ComingLabel className="px-2 py-[5px] text-[9px]" />
+                          <ComingLabel className="py-[5px] pr-[calc(8px-0.18em)] pl-2 text-[9px]" />
                         ) : (
-                          car.badge && <span className="border border-fg/40 px-2 py-[5px] text-[9px] leading-none font-semibold tracking-[0.18em] text-fg">{car.badge}</span>
+                          car.badge && <span className="rounded-tag border border-fg/40 py-[5px] pr-[calc(8px-0.18em)] pl-2 text-[9px] leading-none font-semibold tracking-[0.18em] text-fg">{car.badge}</span>
                         )}
                       </Reveal>
                       <Reveal on={current} delay={70} className="display text-[clamp(26px,7vw,36px)] lg:mt-2 lg:text-[clamp(36px,3.2vw,52px)]">
                         {car.model}
                       </Reveal>
                       <Reveal on={current} delay={140} className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-6">
-                        <span className="tag py-1.5 pr-3.5 pl-4 text-[20px] font-semibold tabular-nums lg:text-[28px]">{fmtPrice(car.price)}</span>
+                        <span className="tag px-4 py-[11px] text-[20px] font-semibold tabular-nums lg:px-5 lg:py-3 lg:text-[28px]">{fmtPrice(car.price)}</span>
                         <span className="text-xs text-fg/70 tabular-nums lg:text-sm">
                           {fmtKm(car.km)} · {car.hp} KS · {car.engine}
                         </span>
-                        <span className="ml-auto grid size-11 flex-none place-items-center border border-fg/40 transition-colors group-active:bg-fg group-active:text-night lg:hidden">
+                        <span className="ml-auto grid size-11 flex-none place-items-center rounded-ui border border-fg/40 transition-colors group-active:bg-fg group-active:text-night lg:hidden">
                           <ArrowIcon width={18} height={18} className="-rotate-45" />
                         </span>
                       </Reveal>
@@ -170,11 +170,11 @@ export function Showroom({ cars }: { cars: CardCar[] }) {
               <div className="flex w-[40%] items-center gap-3" aria-hidden>
                 <Bars cars={cars} bar={bar} index={index} />
               </div>
-              <div className="pointer-events-auto flex">
-                <button type="button" onClick={() => go(index - 1)} aria-label="Prethodno vozilo" className="press grid size-11 place-items-center border border-line-2 transition-colors hover:border-fg hover:bg-fg hover:text-night">
+              <div className="pointer-events-auto flex gap-2">
+                <button type="button" onClick={() => go(index - 1)} aria-label="Prethodno vozilo" className="press grid size-11 place-items-center rounded-ui border border-line-2 transition-colors hover:border-fg hover:bg-fg hover:text-night">
                   <ArrowLeftIcon width={18} height={18} />
                 </button>
-                <button type="button" onClick={() => go(index + 1)} aria-label="Sljedeće vozilo" className="press -ml-px grid size-11 place-items-center border border-line-2 transition-colors hover:border-fg hover:bg-fg hover:text-night">
+                <button type="button" onClick={() => go(index + 1)} aria-label="Sljedeće vozilo" className="press grid size-11 place-items-center rounded-ui border border-line-2 transition-colors hover:border-fg hover:bg-fg hover:text-night">
                   <ArrowIcon width={18} height={18} />
                 </button>
               </div>

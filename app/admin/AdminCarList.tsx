@@ -45,7 +45,7 @@ export function AdminCarList({ cars }: { cars: AdminRow[] }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Traži vozilo…"
           autoComplete="off"
-          className="h-11 w-full appearance-none rounded-none border border-line-2 bg-coal pr-10 pl-11 text-base outline-none transition-colors placeholder:text-dim focus:border-fg [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full appearance-none rounded-ui border border-line-2 bg-coal pr-10 pl-11 text-base outline-none transition-colors placeholder:text-dim focus:border-fg [&::-webkit-search-cancel-button]:hidden"
         />
         {q && (
           <button type="button" onClick={() => setQ("")} aria-label="Obriši" className="absolute right-0 grid size-11 place-items-center text-mute hover:text-fg">
@@ -111,7 +111,7 @@ function Row({ car }: { car: AdminRow }) {
   return (
     <li className={`flex items-center gap-3 border-b border-line py-3 transition-opacity ${pending ? "opacity-50" : ""}`}>
       <Link href={`/admin/vozila/${car.slug}`} className="press flex min-w-0 flex-1 items-center gap-3">
-        <span className="relative aspect-[4/5] w-14 flex-none overflow-hidden bg-steel">
+        <span className="relative aspect-[4/5] w-14 flex-none overflow-hidden rounded-[8px] bg-steel">
           {car.cover && <Image src={car.cover} alt="" fill sizes="56px" className="object-cover" />}
         </span>
         <span className="min-w-0">
@@ -130,7 +130,7 @@ function Row({ car }: { car: AdminRow }) {
           aria-pressed={featured}
           aria-label={featured ? "Ukloni iz slidera" : "Dodaj u slider"}
           title={featured ? "Ukloni iz slidera" : "Dodaj u slider"}
-          className={`press grid size-11 flex-none place-items-center border transition-colors ${
+          className={`press grid size-11 flex-none place-items-center rounded-ui border transition-colors ${
             featured ? "border-fg bg-fg text-night" : "border-line-2 text-mute hover:border-fg hover:text-fg"
           }`}
         >
@@ -141,7 +141,7 @@ function Row({ car }: { car: AdminRow }) {
         type="button"
         onClick={toggle}
         disabled={pending}
-        className={`h-11 w-[92px] flex-none border px-2 text-[10px] leading-tight font-semibold tracking-[0.12em] uppercase transition-colors ${
+        className={`h-11 w-[92px] flex-none rounded-ui border px-2 text-[10px] leading-tight font-semibold tracking-[0.12em] uppercase transition-colors ${
           next === "sale" ? "border-line-2 text-fg/80 hover:border-fg" : "border-sold/60 text-[#ff6b66] hover:bg-sold hover:text-white"
         }`}
       >

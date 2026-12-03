@@ -100,9 +100,9 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
             {car.sold ? (
               <span className="bg-sold px-2.5 py-1.5 text-[10px] font-semibold text-white">Prodato</span>
             ) : car.coming ? (
-              <ComingLabel className="px-2.5 py-1.5 text-[10px]" />
+              <ComingLabel className="py-1.5 pr-[calc(10px-0.18em)] pl-2.5 text-[10px]" />
             ) : (
-              car.badge && <span className="border border-fg/40 px-2.5 py-1.5 text-[10px] font-semibold text-fg">{car.badge}</span>
+              car.badge && <span className="rounded-tag border border-fg/40 px-2.5 py-1.5 text-[10px] font-semibold text-fg">{car.badge}</span>
             )}
             {car.make} · {car.year}
           </p>
@@ -179,7 +179,7 @@ export default async function CarPage(props: PageProps<"/vozila/[slug]">) {
           <span className="text-[17px] leading-tight font-semibold tabular-nums">{price}</span>
           <small className="truncate text-[11px] text-mute">{name}</small>
         </div>
-        <a href={site.phoneHref} aria-label="Pozovi" className="press grid size-12 flex-none place-items-center border border-line-2">
+        <a href={site.phoneHref} aria-label="Pozovi" className="press grid size-12 flex-none place-items-center rounded-ui border border-line-2">
           <PhoneIcon />
         </a>
         <a href={waLink(message)} target="_blank" rel="noopener" className="btn btn-wa h-12 px-5">

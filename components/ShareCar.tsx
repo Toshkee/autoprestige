@@ -38,7 +38,7 @@ export function ShareCar({ car }: { car: ShareCarData }) {
       <button
         type="button"
         onClick={openShare}
-        className="press inline-flex h-10 items-center gap-2 border border-line-2 px-4 text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors hover:border-fg"
+        className="press inline-flex h-10 items-center gap-2 rounded-ui border border-line-2 px-4 text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors hover:border-fg"
       >
         <ShareIcon width={16} height={16} /> Podijeli
       </button>
@@ -127,7 +127,7 @@ function ShareSheet({ car, prep, onClose }: { car: ShareCarData; prep: ReturnTyp
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-8" role="dialog" aria-modal="true" aria-label="Podijeli vozilo">
       <button type="button" aria-label="Zatvori" onClick={onClose} className="absolute inset-0 animate-fade bg-black/70" />
-      <div className="relative flex max-h-[calc(100svh-24px)] w-full animate-[bar-in_0.34s_cubic-bezier(0.22,1,0.36,1)_both] flex-col border-t border-line-2 bg-coal sm:max-w-md sm:animate-fade-up sm:border">
+      <div className="relative flex max-h-[calc(100svh-24px)] w-full animate-[bar-in_0.34s_cubic-bezier(0.22,1,0.36,1)_both] flex-col overflow-hidden rounded-t-card border-t border-line-2 bg-coal sm:max-w-md sm:animate-fade-up sm:rounded-card sm:border">
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 pt-5 pb-4">
           <div className="min-w-0">
             <p className="eyebrow">Podijeli</p>
@@ -151,7 +151,7 @@ function ShareSheet({ car, prep, onClose }: { car: ShareCarData; prep: ReturnTyp
               <input type="checkbox" checked={picked[o.id]} onChange={() => toggle(o.id)} className="peer sr-only" />
               <span
                 aria-hidden
-                className="grid size-6 flex-none place-items-center border border-line-2 text-night transition-colors peer-checked:border-fg peer-checked:bg-fg peer-focus-visible:outline-2 peer-focus-visible:outline-fg"
+                className="grid size-6 flex-none place-items-center rounded-[6px] border border-line-2 text-night transition-colors peer-checked:border-fg peer-checked:bg-fg peer-focus-visible:outline-2 peer-focus-visible:outline-fg"
               >
                 {picked[o.id] && <CheckIcon width={16} height={16} />}
               </span>

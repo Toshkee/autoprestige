@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link
             href="/"
             target="_blank"
-            className="press flex h-10 items-center gap-2 border border-line-2 px-3.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors hover:border-fg"
+            className="press flex h-10 items-center gap-2 rounded-ui border border-line-2 px-3.5 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors hover:border-fg"
           >
             Sajt <ArrowIcon width={14} height={14} className="-rotate-45" />
           </Link>

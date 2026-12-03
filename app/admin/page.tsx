@@ -31,7 +31,7 @@ export default async function AdminHome(props: PageProps<"/admin">) {
         </Link>
       </div>
       {sp.obrisano && (
-        <p role="status" className="mt-5 border border-line bg-coal px-4 py-3 text-sm">
+        <p role="status" className="mt-5 rounded-ui border border-line bg-coal px-4 py-3 text-sm">
           Vozilo je obrisano.
         </p>
       )}

@@ -72,7 +72,7 @@ export function CarForm({ car, makes, added }: { car: FormCar; makes: string[]; 
       noValidate
     >
       {added && !dirty && (
-        <p role="status" className="border border-ok/40 bg-ok/10 px-4 py-3 text-sm">
+        <p role="status" className="rounded-ui border border-ok/40 bg-ok/10 px-4 py-3 text-sm">
           Vozilo je dodato i već je na sajtu.
         </p>
       )}
@@ -126,7 +126,7 @@ export function CarForm({ car, makes, added }: { car: FormCar; makes: string[]; 
           rows={5}
           maxLength={2000}
           placeholder="Oprema, stanje, servisna istorija…"
-          className="w-full resize-y rounded-none border border-line-2 bg-coal px-4 py-3 text-base leading-relaxed outline-none transition-colors placeholder:text-dim focus:border-fg"
+          className="w-full resize-y rounded-ui border border-line-2 bg-coal px-4 py-3 text-base leading-relaxed outline-none transition-colors placeholder:text-dim focus:border-fg"
         />
         {e.description && <Problem>{e.description}</Problem>}
       </label>
@@ -149,7 +149,7 @@ export function CarForm({ car, makes, added }: { car: FormCar; makes: string[]; 
                 if (res?.error) setDeleteError(res.error);
               });
             }}
-            className="h-10 border border-sold/50 px-4 text-[11px] font-semibold tracking-[0.14em] text-[#ff6b66] uppercase transition-colors hover:bg-sold hover:text-white disabled:opacity-50"
+            className="h-10 rounded-ui border border-sold/50 px-4 text-[11px] font-semibold tracking-[0.14em] text-[#ff6b66] uppercase transition-colors hover:bg-sold hover:text-white disabled:opacity-50"
           >
             {deleting ? "Brisanje…" : "Obriši vozilo"}
           </button>
@@ -204,7 +204,7 @@ function Field({
           autoComplete="off"
           list={list}
           aria-invalid={Boolean(error)}
-          className={`h-12 w-full min-w-0 rounded-none border border-line-2 bg-coal pl-4 text-base outline-none transition-colors focus:border-fg aria-invalid:border-sold ${suffix ? "pr-12" : "pr-4"} ${numeric ? "tabular-nums" : ""}`}
+          className={`h-12 w-full min-w-0 rounded-ui border border-line-2 bg-coal pl-4 text-base outline-none transition-colors focus:border-fg aria-invalid:border-sold ${suffix ? "pr-12" : "pr-4"} ${numeric ? "tabular-nums" : ""}`}
         />
         {suffix && <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-mute">{suffix}</span>}
       </span>
@@ -229,7 +229,7 @@ function Choice({
           <label key={v || "none"} className="cursor-pointer">
             <input type="radio" name={name} value={v} defaultChecked={value === v} className="peer sr-only" />
             <span
-              className={`flex items-center justify-center border border-line-2 text-fg/80 transition-colors peer-checked:border-fg peer-checked:bg-fg peer-checked:font-semibold peer-checked:text-night peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg ${
+              className={`flex items-center justify-center rounded-ui border border-line-2 text-fg/80 transition-colors peer-checked:border-fg peer-checked:bg-fg peer-checked:font-semibold peer-checked:text-night peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg ${
                 big ? "h-12 px-1 text-[11px] tracking-[0.12em] uppercase sm:text-[12px]" : "h-10 px-3.5 text-[13px]"
               }`}
             >

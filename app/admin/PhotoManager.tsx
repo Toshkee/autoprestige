@@ -149,7 +149,7 @@ export function PhotoManager({ photos, error }: { photos: ReturnType<typeof useP
             onClick={() => setSelected(selected === item.id ? null : item.id)}
             aria-pressed={selected === item.id}
             aria-label={`Fotografija ${i + 1}${i === 0 ? " (naslovna)" : ""}`}
-            className={`relative aspect-[4/5] overflow-hidden bg-steel transition ${
+            className={`relative aspect-[4/5] overflow-hidden rounded-ui bg-steel transition ${
               selected === item.id ? "outline-2 outline-offset-2 outline-fg" : ""
             }`}
           >
@@ -175,7 +175,7 @@ export function PhotoManager({ photos, error }: { photos: ReturnType<typeof useP
         ))}
 
         {items.length < MAX && (
-          <label className="grid aspect-[4/5] cursor-pointer place-items-center border border-dashed border-line-2 text-center text-[13px] text-fg/80 transition-colors hover:border-fg has-[:focus-visible]:border-fg">
+          <label className="grid aspect-[4/5] cursor-pointer place-items-center rounded-ui border border-dashed border-line-2 text-center text-[13px] text-fg/80 transition-colors hover:border-fg has-[:focus-visible]:border-fg">
             <span>
               <span className="block text-3xl leading-none font-light">+</span>
               <span className="mt-1 block">Dodaj</span>
@@ -195,7 +195,7 @@ export function PhotoManager({ photos, error }: { photos: ReturnType<typeof useP
       </div>
 
       {current && (
-        <div className="mt-3 flex flex-wrap gap-2 border border-line bg-coal p-2">
+        <div className="mt-3 flex flex-wrap gap-2 rounded-ui border border-line bg-coal p-2">
           {current.status === "failed" && <Tool onClick={() => photos.retry(current.id)}>Pošalji ponovo</Tool>}
           <Tool disabled={index === 0} onClick={() => photos.move(current.id, 0)}>
             Naslovna
@@ -234,7 +234,7 @@ function Tool({ children, onClick, disabled, danger, label }: { children: React.
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`h-10 min-w-10 flex-1 px-3 text-[13px] font-medium transition-colors disabled:opacity-35 ${
+      className={`h-10 min-w-10 flex-1 rounded-[7px] px-3 text-[13px] font-medium transition-colors disabled:opacity-35 ${
         danger ? "bg-sold/15 text-[#ff6b66] hover:bg-sold/25" : "bg-steel hover:bg-line-2"
       }`}
     >

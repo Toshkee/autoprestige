@@ -78,7 +78,7 @@ export function Gallery({ slug, name, pics, sold }: { slug: string; name: string
 
   return (
     <section aria-label="Fotografije">
-      <div className="group/stage relative overflow-hidden bg-coal">
+      <div className="group/stage relative overflow-hidden bg-coal lg:rounded-card">
         <div
           ref={track}
           onScroll={onScroll}
@@ -157,7 +157,7 @@ export function Gallery({ slug, name, pics, sold }: { slug: string; name: string
             onClick={() => go(i)}
             aria-label={`Fotografija ${i + 1}`}
             aria-current={i === index}
-            className={`relative aspect-[3/4] w-[72px] flex-none overflow-hidden bg-coal outline-offset-2 outline-fg transition-opacity ${i === index ? "opacity-100 outline-2" : "opacity-50 hover:opacity-100"}`}
+            className={`relative aspect-[3/4] w-[72px] flex-none overflow-hidden rounded-[8px] bg-coal outline-offset-2 outline-fg transition-opacity ${i === index ? "opacity-100 outline-2" : "opacity-50 hover:opacity-100"}`}
           >
             <Image src={pic.src} alt="" fill sizes="72px" className="object-cover" />
           </button>
@@ -212,7 +212,7 @@ function ArrowButton({ onClick, label, className, children }: { onClick: () => v
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={`absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center bg-night/70 text-fg opacity-0 transition-opacity duration-300 group-hover/stage:opacity-100 hover:bg-fg hover:text-night focus-visible:opacity-100 lg:grid ${className}`}
+      className={`absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-night/70 text-fg opacity-0 transition-opacity duration-300 group-hover/stage:opacity-100 hover:bg-fg hover:text-night focus-visible:opacity-100 lg:grid ${className}`}
     >
       {children}
     </button>

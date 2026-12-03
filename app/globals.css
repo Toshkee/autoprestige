@@ -2,7 +2,7 @@
 
 /*
  * Auto Prestige look: "dark chrome". Graphite night, silver like the winged emblem,
- * sharp corners with one cut corner, hairline rules. No accent colour: calm type and the photos do the work.
+ * soft rounded corners, hairline rules. No accent colour: calm type and the photos do the work.
  */
 @theme {
   --color-night: #0b0b0c;
@@ -16,6 +16,11 @@
   --color-sold: #e5322d;
   --color-ok: #5fd08a;
   --color-wa: #25d366;
+
+  /* Soft corners: cards and panels, buttons and fields, small labels */
+  --radius-card: 16px;
+  --radius-ui: 10px;
+  --radius-tag: 6px;
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
@@ -107,31 +112,20 @@
   text-transform: uppercase;
   color: var(--color-mute);
 }
-/* Chrome price tag with its top-left corner cut off, like a label */
+/* Chrome price tag. Line height 1 puts the digits dead centre (Inter Tight: same gap above
+   the digits as below), so padding is the same on all sides; tracked caps take the tracking off the right. */
 @utility tag {
+  line-height: 1;
   background: linear-gradient(180deg, #f6f6f4 0%, #cfcfcb 100%);
   color: var(--color-night);
-  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+  border-radius: var(--radius-tag);
 }
 /* The same tag in red, for sold cars (in place of the price) */
 @utility tag-sold {
+  line-height: 1;
   background: var(--color-sold);
   color: #fff;
-  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px);
-}
-/* The signature cut corner (top right) on cards and panels */
-@utility cut {
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-}
-/* Hairline along a cut corner: place inside a `cut` element that has a border */
-@utility cut-line {
-  position: absolute;
-  top: 10.5px;
-  right: -4.55px;
-  width: 31.1px;
-  height: 1px;
-  rotate: 45deg;
-  pointer-events: none;
+  border-radius: var(--radius-tag);
 }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -213,6 +207,7 @@ body {
     gap: 10px;
     padding-inline: 24px;
     border: 1px solid transparent;
+    border-radius: var(--radius-ui);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -269,6 +264,7 @@ body {
     rotate: -10deg;
     padding: 0.62em 1em 0.58em 1.3em;
     border: 2px solid currentColor;
+    border-radius: 6px;
     outline: 1px solid currentColor;
     outline-offset: 3px;
     color: #ff4136;
