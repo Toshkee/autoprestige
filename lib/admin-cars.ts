@@ -299,6 +299,27 @@ export async function setFeatured(slug: string, on: boolean): Promise<boolean> {
   return res.meta.changes === 1;
 }
 
+/**
+ * Moves a starred car one place earlier ("up") or later ("down") in the home page slider,
+ * by swapping its star time with its neighbour's (the slider is ordered by star time).
+ */
+export async function moveFeatured(slug: string, dir: "up" | "down"): Promise<boolean> {
+  if (!SLUG.test(slug) || (dir !== "up" && dir !== "down")) return false;
+  const env = await cf();
+  const { results } = await env.DB.prepare(
+    "SELECT slug, featured_at FROM cars WHERE featured_at IS NOT NULL AND sold = 0 ORDER BY featured_at",
+  ).all<{ slug: string; featured_at: string }>();
+  const i = results.findIndex((r) => r.slug === slug);
+  const j = dir === "up" ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= results.length) return false;
+  const [a, b] = [results[i], results[j]];
+  await env.DB.batch([
+    env.DB.prepare("UPDATE cars SET featured_at = ? WHERE slug = ?").bind(b.featured_at, a.slug),
+    env.DB.prepare("UPDATE cars SET featured_at = ? WHERE slug = ?").bind(a.featured_at, b.slug),
+  ]);
+  return true;
+}
+
 /** Removes the car, its photo rows and its photo files */
 export async function deleteCar(slug: string): Promise<boolean> {
   if (!SLUG.test(slug)) return false;

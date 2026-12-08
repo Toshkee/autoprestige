@@ -9,12 +9,13 @@ export default async function AdminHome(props: PageProps<"/admin">) {
   const [cars, sp] = await Promise.all([getCars(), props.searchParams]);
   const rows: AdminRow[] = cars.map((c) => ({
     slug: c.slug,
+    make: c.make,
     name: `${c.make} ${c.model}`,
     year: c.year,
     price: c.price,
     sold: c.sold,
     coming: c.coming,
-    featured: Boolean(c.featuredAt),
+    featuredAt: c.featuredAt,
     cover: c.pics[0]?.src ?? null,
     photos: c.pics.length,
   }));

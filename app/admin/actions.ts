@@ -9,6 +9,7 @@ import {
   discardPhotos,
   parseCarForm,
   type Status,
+  moveFeatured,
   setFeatured,
   setStatus,
   storePhoto,
@@ -95,6 +96,17 @@ export async function toggleFeatured(slug: string, on: boolean): Promise<{ error
   await requireAdmin();
   try {
     if (!(await setFeatured(slug, on))) return { error: "Ovo vozilo više ne postoji ili je prodato." };
+  } catch {
+    return { error: SAVE_FAILED };
+  }
+  refresh();
+  return {};
+}
+
+export async function moveInSlider(slug: string, dir: "up" | "down"): Promise<{ error?: string }> {
+  await requireAdmin();
+  try {
+    if (!(await moveFeatured(slug, dir))) return { error: "Redoslijed se promijenio. Osvježite stranicu." };
   } catch {
     return { error: SAVE_FAILED };
   }
